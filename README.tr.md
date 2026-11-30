@@ -1,21 +1,31 @@
-# S2F-Case-File (`v0.0.1`)
+# S2F-Case-File
 
-[English](README.md) | **Türkçe** | [Değişiklik Günlüğü](CHANGELOG.md)
+[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-v0.0.1-a8161a?style=flat-square)](CHANGELOG.md)
+[![Three.js](https://img.shields.io/badge/Three.js-r187-000000?style=flat-square&logo=threedotjs)](https://threejs.org/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E?style=flat-square&logo=javascript&logoColor=000)](skills/casefile/assets/lib/)
+[![HTML5](https://img.shields.io/badge/HTML5-WebGL2%20%2F%20Canvas2D-E34F26?style=flat-square&logo=html5&logoColor=fff)](skills/casefile/assets/templates/board-3d/index.html)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=fff)](skills/casefile/scripts/)
+[![FFmpeg](https://img.shields.io/badge/FFmpeg-H.264%20%2F%20H.265%20%2F%20-14%20LUFS-007808?style=flat-square&logo=ffmpeg&logoColor=fff)](skills/casefile/scripts/capture.py)
+[![Lisans](https://img.shields.io/badge/lisans-MIT-blue?style=flat-square)](LICENSE)
+
+[**English (README.md)**](README.md) | **Türkçe** | [Değişiklik Günlüğü (v0.0.1)](CHANGELOG.md)
 
 **S2F-Case-File**, tek bir dava fikrini, `/grill-me` röportajını veya yerel kanıt klasörünü etkileşimli 3D dedektif inceleme panosuna ve yayın kalitesinde `16:9` / dikey `9:16` belgesel videosuna dönüştüren sıfır-kurulumlu Three.js hikâye motoru ve Agent Skill'idir.
 
 ---
 
-## Görsel Vitrin (*The North Line — Case #407*)
+## Video Demoları & Görsel Vitrin (*The North Line — Case #407*)
 
-| 3D Açılış & Tepe Lambası | 16:9 Kanıtlar & Metal Zincir | Portrait-Native 9:16 (Sıfır Siyah Bant) |
+| 16:9 Yatay (`1920x1080` · 24.0 MB) | 9:16 Dikey (`1080x1920` · 23.5 MB) |
+|---|---|
+| [![16:9 Önizleme](docs/preview-16x9.gif)](skills/casefile/assets/examples/north-line-407/renders/north-line-407-1080p.mp4)<br>[▶ 16:9 MP4 İzle / İndir](skills/casefile/assets/examples/north-line-407/renders/north-line-407-1080p.mp4) | [![9:16 Önizleme](docs/preview-9x16.gif)](skills/casefile/assets/examples/north-line-407/renders/north-line-407-reel.mp4)<br>[▶ 9:16 MP4 İzle / İndir](skills/casefile/assets/examples/north-line-407/renders/north-line-407-reel.mp4) |
+
+| 3D Açılış & Tepe Lambası | 16:9 Arka Yüz, Metal Zincir & Delil Poşeti | Portrait-Native 9:16 (Sıfır Siyah Bant) |
 |---|---|---|
 | ![Açılış Karesi](skills/casefile/assets/examples/north-line-407/shot_01.png) | ![Arka Yüz & Zincir](skills/casefile/assets/examples/north-line-407/renders/north-line-407-1080p_verify/v_04_33.30s.png) | ![9:16 Dikey Kadraj](skills/casefile/assets/examples/north-line-407/renders/north-line-407-reel_verify/v_02_13.03s.png) |
 
-### Gerçek 3D Ön-Çekim Storyboard (Kapı 2)
+### Gerçek 3D Ön-Çekim Storyboard (Kapı 2) & 4 Işık Modu
 ![Kapı 2 Storyboard](skills/casefile/assets/examples/north-line-407/storyboard_sheet.png)
-
-### 4 Kalibreli Işık Modu
 ![4 Işık Modu](skills/casefile/assets/examples/north-line-407/mood_comparison.png)
 
 ---
