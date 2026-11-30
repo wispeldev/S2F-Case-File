@@ -12,7 +12,7 @@ description: >-
   human-in-the-loop workflow (story.md -> real 3D storyboard -> production render). Use when asked to create a
   detective board, crime wall, evidence board, red-string conspiracy board, cold case video, investigative
   documentary, or mystery timeline.
-license: MIT
+license: AGPL-3.0
 compatibility: >-
   Templates run in any modern browser (Three.js r187 via importmap) with zero external font CDNs. Python scripts
   require Python 3.10+ with numpy, Pillow, Playwright (Chrome), and ffmpeg/ffprobe for capture and audio mastering

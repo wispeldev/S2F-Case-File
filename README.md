@@ -6,7 +6,7 @@
 [![HTML5](https://img.shields.io/badge/HTML5-WebGL2%20%2F%20Canvas2D-E34F26?style=flat-square&logo=html5&logoColor=fff)](skills/casefile/assets/templates/board-3d/index.html)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=fff)](skills/casefile/scripts/)
 [![FFmpeg](https://img.shields.io/badge/FFmpeg-H.264%20%2F%20H.265%20%2F%20-14%20LUFS-007808?style=flat-square&logo=ffmpeg&logoColor=fff)](skills/casefile/scripts/capture.py)
-[![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/license-AGPL--3.0-blue?style=flat-square)](LICENSE)
 
 **English** | [**Türkçe (README.tr.md)**](README.tr.md) | [Changelog (v0.0.1)](CHANGELOG.md)
 
@@ -57,4 +57,4 @@ python skills/casefile/scripts/narration.py ./my-case --mode tts
 python skills/casefile/scripts/capture.py ./my-case clip:timeline=36,30 --size 1080p --quality normal --codec h264 --audio
 ```
 
-**Requirements:** Python 3.10+ (`numpy`, `Pillow`, `playwright`), Chrome, and `ffmpeg`/`ffprobe`. Optional: `edge-tts`, `pymupdf`. MIT License.
+**Requirements:** Python 3.10+ (`numpy`, `Pillow`, `playwright`), Chrome, and `ffmpeg`/`ffprobe`. Optional: `edge-tts`, `pymupdf`. AGPL-3.0 License.
