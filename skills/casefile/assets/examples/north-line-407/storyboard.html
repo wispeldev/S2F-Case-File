@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gate 2 Storyboard — THE NORTH LINE — CASE #407</title>
+<style>
+  :root {
+    --bg: #0c1014; --panel: #141a20; --panel2: #1b222a; --border: #2a3440;
+    --ink: #ece9e0; --muted: #98a2ad; --crimson: #c63034; --brass: #d4a856; --ok: #47a76a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
+  header {
+    position: sticky; top: 0; z-index: 10; background: rgba(16, 20, 26, 0.94); backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--crimson); padding: 14px 24px; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .h-title { font-size: 18px; font-weight: 700; letter-spacing: 0.03em; }
+  .h-sub { font-size: 12px; color: var(--brass); font-family: ui-monospace, Consolas, monospace; margin-top: 3px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  select, input {
+    background: var(--panel2); color: var(--ink); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 10px; font-size: 13px;
+  }
+  .badge {
+    padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    font-family: ui-monospace, Consolas, monospace; background: var(--panel2); border: 1px solid var(--border);
+  }
+  .badge.ok { border-color: var(--ok); color: #7ee2a0; }
+  .badge.warn { border-color: var(--crimson); color: #ff8e91; }
+  main { max-width: 1600px; margin: 0 auto; padding: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(430px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    display: flex; flex-direction: column; transition: border-color 0.15s ease;
+  }
+  .card:hover { border-color: var(--brass); }
+  .card-top {
+    background: var(--panel2); padding: 10px 14px; display: flex; align-items: center;
+    justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--border);
+  }
+  .left-meta { display: flex; align-items: center; gap: 10px; }
+  .num {
+    background: var(--crimson); color: #fff; font-weight: 800; font-size: 13px;
+    padding: 3px 8px; border-radius: 4px; font-family: ui-monospace, Consolas, monospace;
+  }
+  .ts { color: var(--brass); font-size: 12px; font-family: ui-monospace, Consolas, monospace; }
+  .pill-group { display: flex; align-items: center; gap: 6px; }
+  .pill {
+    background: #28313b; border: 1px solid #44505f; padding: 3px 8px; border-radius: 4px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.04em; font-family: ui-monospace, Consolas, monospace;
+  }
+  .pill.mv-chronological-pan { background: #22384e; border-color: #5e98ce; }
+  .pill.mv-snap-zoom { background: #4e222c; border-color: #d45c6c; }
+  .pill.mv-over-pin-orbit { background: #44341c; border-color: #d6aa5c; }
+  .pill.mv-board-flip-follow { background: #3a244c; border-color: #b27ae0; }
+  .pill.mv-rack-focus { background: #1a4442; border-color: #56c6ba; }
+  .pill.mv-panoramic-sweep { background: #3e381c; border-color: #d0ba5c; }
+  .side-pill {
+    background: #1e262e; border: 1px solid #485664; color: #bac6d2; padding: 3px 7px; border-radius: 4px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.04em; font-family: ui-monospace, Consolas, monospace;
+  }
+  .side-pill.back { background: #4a2e16; border-color: #da9c44; color: #ffe0a8; }
+  .thumb-wrap { position: relative; background: #07090b; cursor: zoom-in; }
+  .thumb-wrap img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .card-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+  .shot-name { font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; gap: 8px; }
+  .focal { color: var(--brass); font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+  .specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; color: var(--muted); font-size: 12px; }
+  .specs span b { color: var(--ink); font-weight: 600; }
+  .events { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ev-tag {
+    background: #1b242c; border: 1px solid #303d4b; color: #c7d1db; padding: 2px 7px;
+    border-radius: 4px; font-size: 11px; font-family: ui-monospace, Consolas, monospace;
+  }
+  .narration {
+    background: #10151a; border-left: 3px solid var(--crimson); padding: 8px 10px;
+    font-size: 13px; line-height: 1.45; color: #e2dfd6; border-radius: 0 6px 6px 0;
+  }
+  .modal {
+    position: fixed; inset: 0; background: rgba(6, 8, 11, 0.92); display: none;
+    align-items: center; justify-content: center; z-index: 50; padding: 24px;
+  }
+  .modal.open { display: flex; }
+  .modal-inner { max-width: 1280px; width: 100%; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .modal-inner img { width: 100%; display: block; }
+  .modal-bar { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; background: var(--panel2); }
+  .btn { background: #26303a; color: var(--ink); border: 1px solid #3d4a58; border-radius: 6px; padding: 6px 12px; cursor: pointer; font-size: 12px; }
+  .btn:hover { border-color: var(--brass); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="h-title">GATE 2 PRE-SHOOT STORYBOARD // THE NORTH LINE — CASE #407</div>
+    <div class="h-sub" id="metaLine"></div>
+  </div>
+  <div class="controls">
+    <span id="contBadge" class="badge"></span>
+    <select id="sideFilter">
+      <option value="">All Sides</option>
+      <option value="front">Front</option>
+      <option value="back">Back</option>
+    </select>
+    <select id="moveFilter"><option value="">All Moves</option></select>
+    <input id="searchBox" type="search" placeholder="Filter shots, evidence, narration..." />
+  </div>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+</main>
+<div class="modal" id="modal">
+  <div class="modal-inner">
+    <img id="modalImg" src="" alt="" />
+    <div class="modal-bar">
+      <div id="modalCap"></div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" id="prevBtn">Prev (Left)</button>
+        <button class="btn" id="nextBtn">Next (Right)</button>
+        <button class="btn" id="closeBtn">Close (Esc)</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const DATA = {"meta": {"id": "north-line-407", "title": "THE NORTH LINE — CASE #407", "subtitle": "NORTHERN RAIL ARCHIVE // 14 NOV 1994", "mood": "noir-tungsten", "musicProfile": "noir-investigation", "quality": "normal", "codec": "h264", "duration": 36.2, "fps": 30, "aspect": "16:9", "narrationMode": "silent", "roomTone": "lamp_hum", "externalMusic": null, "externalVoiceover": null, "seed": 407, "boardSurface": "fine-cork", "boardPreset": "standard"}, "continuity": {"ok": true, "issues": []}, "shots": [{"index": "01", "id": "shot_01", "name": "Empty Corkboard Establishing", "start": 0.0, "duration": 3.2, "heroTime": 2.304, "move": "establishing", "side": "front", "framing": null, "spotlightEntity": null, "semanticPose": false, "fov": 35, "aperture": 0.6, "rollDeg": 0.0, "transition": "smooth", "easing": "quintic", "focusTarget": "board", "from": {"pos": [0.0, 0.72, 20.5], "target": [0.0, 0.55, 0.0]}, "to": {"pos": [0.0, 0.52, 19.4], "target": [0.0, 0.45, 0.0]}, "caption": "Empty fine-pressed corkboard inside the weathered dark walnut frame under the overhead dome lamp.", "narrationText": "02:14 AM. A power failure blacks out North Depot along the Northern Rail Line.", "eventsInWindow": [], "visibleCount": 0, "imgSrc": "shot_01.png"}, {"index": "02", "id": "shot_02", "name": "Opening Dossier, Key Bag & Receipt", "start": 3.2, "duration": 4.2, "heroTime": 6.476, "move": "dolly-in", "side": "front", "framing": null, "spotlightEntity": null, "semanticPose": false, "fov": 34, "aperture": 0.9, "rollDeg": -1.5, "transition": "smooth", "easing": "quintic", "focusTarget": "ev_folder", "from": {"pos": [0.0, 0.52, 19.4], "target": [0.0, 0.45, 0.0]}, "to": {"pos": [-3.3, 0.15, 7.6], "target": [-3.3, 0.15, 0.0]}, "caption": "Heavy manila dossier opens beside the taped Polaroid, Metro Chronicle clipping, bulging brass-key bag, and fuel receipt.", "narrationText": "Minutes after the grid drops, the night-freight courier disappears beside Switch 7.", "eventsInWindow": ["+ev:ev_folder (manila_folder)", "+ev:ev_tape_label (tape_strip)", "+ev:ev_crime_scene (polaroid)", "+ev:ev_clipping_early (newspaper_clipping)", "+ev:ev_key_bag (evidence_bag)", "+ev:ev_fuel_receipt (receipt)", "+twine:ev_folder->ev_key_bag"], "visibleCount": 6, "imgSrc": "shot_02.png"}, {"index": "03", "id": "shot_03", "name": "Dutch Macro Customs Audit & Pen Markups", "start": 7.4, "duration": 4.4, "heroTime": 10.7, "move": "dutch-glide", "side": "front", "framing": null, "spotlightEntity": null, "semanticPose": false, "fov": 32, "aperture": 1.45, "rollDeg": -6.5, "transition": "smooth", "easing": "quintic", "focusTarget": "ev_customs_report", "from": {"pos": [-3.3, 0.15, 7.6], "target": [-3.3, 0.15, 0.0]}, "to": {"pos": [-3.95, -0.15, 4.15], "target": [-3.1, 0.42, 0.08]}, "caption": "Yellow and pink highlighters, navy ballpoint underline, and handwritten margin note mark Customs Form 407-B.", "narrationText": "Customs Form 407-B flags three bullion crates omitted from the inspector tally.", "eventsInWindow": ["+ev:ev_customs_report (typed_document)", "+yarn:ev_customs_report->ev_key_bag"], "visibleCount": 7, "imgSrc": "shot_03.png"}, {"index": "04", "id": "shot_04", "name": "Whip Pan to Darkroom Suspect Web", "start": 11.8, "duration": 4.6, "heroTime": 15.756, "move": "whip-pan", "side": "front", "framing": null, "spotlightEntity": "ent_vance", "semanticPose": false, "fov": 34, "aperture": 1.22, "rollDeg": 1.5, "transition": "smooth", "easing": "quintic", "focusTarget": "ev_suspect_vance", "from": {"pos": [-3.95, -0.15, 4.15], "target": [-3.1, 0.42, 0.08]}, "to": {"pos": [2.85, 0.95, 8.85], "target": [2.75, 0.85, 0.08]}, "caption": "Entity spotlight isolates Arthur Vance's contradiction web, ≠ 02:14 conflict link to CCTV Cam-04, and 4-stage cords.", "narrationText": "Inspector Arthur Vance and broker Elena Rostova cross depot CCTV at 02:17.", "eventsInWindow": ["+ev:ev_mystery_center (mystery_card)", "+ev:ev_suspect_vance (polaroid)", "+ev:ev_suspect_rostova (polaroid)", "+ev:ev_witness_still (polaroid)", "+ev:ev_note_yellow (sticky_note)", "+ev:ev_note_pink (sticky_note)", "+ev:ev_note_blue (sticky_note)", "+ev:ev_ledger_clipping (newspaper_clipping)", "+rubber_band:ev_key_bag->ev_mystery_center", "+yarn:ev_mystery_center->ev_suspect_vance", "+rubber_band:ev_mystery_center->ev_suspect_rostova", "+yarn/conflict:ev_suspect_vance->ev_witness_still", "spotlight:ent_vance"], "visibleCount": 14, "imgSrc": "shot_04.png"}, {"index": "05", "id": "shot_05", "name": "String Track to Vanished Ledger & Redaction", "start": 16.4, "duration": 4.4, "heroTime": 19.26, "move": "string-track", "side": "front", "framing": null, "spotlightEntity": null, "semanticPose": false, "fov": 32, "aperture": 1.25, "rollDeg": 2.0, "transition": "smooth", "easing": "quintic", "focusTarget": "ev_ledger_clipping", "from": {"pos": [2.85, 0.95, 8.85], "target": [2.75, 0.85, 0.08]}, "to": {"pos": [4.65, -1.9, 6.25], "target": [4.75, -1.9, 0.14]}, "caption": "Red grease-pencil circle on the vanished ledger, white grease-pencil question mark, and black-marker witness redaction.", "narrationText": "Hours before auditors arrive, the shipping ledger vanishes and the tower witness is redacted.", "eventsInWindow": ["+ev:ev_dark_polaroid (polaroid)", "+ev:ev_witness_memo (call_log)", "+yarn:ev_suspect_rostova->ev_ledger_clipping", "+yarn:ev_ledger_clipping->ev_witness_memo"], "visibleCount": 17, "imgSrc": "shot_05.png"}, {"index": "06", "id": "shot_06", "name": "Chronological Glide Across Conspiracy Web & Map", "start": 20.8, "duration": 3.8, "heroTime": 22.928, "move": "chronological-pan", "side": "front", "framing": null, "spotlightEntity": null, "semanticPose": false, "fov": 35, "aperture": 1.35, "rollDeg": 4.2, "transition": "smooth", "easing": "easeInOut", "focusTarget": "ev_freight_map", "from": {"pos": [4.65, -1.9, 6.25], "target": [4.75, -1.9, 0.14]}, "to": {"pos": [-0.15, 0.25, 11.2], "target": [0.05, 0.2, 0.14]}, "caption": "Shallow-DoF glide across the dense front-side web and Car 19 diversion route as score shifts to thriller-urgent.", "narrationText": "Yard telemetry proves Car 19 was secretly diverted onto Old Siding 407.", "eventsInWindow": ["+ev:ev_freight_map (map_schematic)", "+ev:ev_note_green (sticky_note)", "+yarn:ev_freight_map->ev_clipping_early"], "visibleCount": 19, "imgSrc": "shot_06.png"}, {"index": "07", "id": "shot_07", "name": "Physical 180-Degree X-Axis Board Flip", "start": 24.6, "duration": 2.8, "heroTime": 26.0, "move": "board-flip-follow", "side": "back", "framing": null, "spotlightEntity": null, "semanticPose": false, "fov": 35, "aperture": 0.7, "rollDeg": 0.0, "transition": "smooth", "easing": "quintic", "focusTarget": "board", "from": {"pos": [-0.15, 0.25, 11.2], "target": [0.05, 0.2, 0.14]}, "to": {"pos": [0.0, 0.35, 11.8], "target": [0.0, 0.25, 0.0]}, "caption": "Camera pulls back smoothly as the heavy walnut corkboard rotates physically 180 degrees onto its clean back side.", "narrationText": "Behind the cover story lies the sealed tribunal record.", "eventsInWindow": ["+ev:ev_back_vance (polaroid)", "+flip:->back"], "visibleCount": 19, "imgSrc": "shot_07.png"}, {"index": "08", "id": "shot_08", "name": "Back-Side Verdict Dossier & GUILTY Stamp", "start": 27.4, "duration": 4.6, "heroTime": 30.344, "move": "snap-zoom", "side": "back", "framing": null, "spotlightEntity": null, "semanticPose": false, "fov": 33, "aperture": 1.15, "rollDeg": 0.0, "transition": "smooth", "easing": "quintic", "focusTarget": "ev_verdict_dossier", "from": {"pos": [0.0, 0.35, 11.8], "target": [0.0, 0.25, 0.0]}, "to": {"pos": [0.05, -0.12, 8.65], "target": [0.05, -0.12, 0.08]}, "caption": "Vance silhouette, Switch 7 key bag, and alibi contradiction card lock around the Verdict Dossier as GUILTY slams.", "narrationText": "Prints on Switch 7's master key match Arthur Vance. Verdict: Guilty.", "eventsInWindow": ["+ev:ev_back_custody (evidence_bag)", "+ev:ev_back_tape (tape_strip)", "+ev:ev_verdict_dossier (typed_document)", "+ev:ev_back_note (sticky_note)", "+ev:ev_back_contradiction (contradiction_card)", "+yarn:ev_back_vance->ev_verdict_dossier", "+chain:ev_back_custody->ev_verdict_dossier"], "visibleCount": 25, "imgSrc": "shot_08.png"}, {"index": "09", "id": "shot_09", "name": "Symmetrical Verdict Board Pullback Reveal", "start": 32.0, "duration": 4.2, "heroTime": 35.36, "move": "pullback-reveal", "side": "back", "framing": null, "spotlightEntity": null, "semanticPose": false, "fov": 35, "aperture": 0.65, "rollDeg": 0.0, "transition": "smooth", "easing": "quintic", "focusTarget": "board", "from": {"pos": [0.05, -0.12, 8.65], "target": [0.05, -0.12, 0.08]}, "to": {"pos": [0.0, 0.5, 19.5], "target": [0.0, 0.45, 0.0]}, "caption": "Symmetrical pullback reveals the closed Verdict Board under the overhead dome lamp.", "narrationText": "The bullion was recovered at Siding 407. Case #407 is closed.", "eventsInWindow": [], "visibleCount": 25, "imgSrc": "shot_09.png"}]};
+const meta = DATA.meta || {};
+document.getElementById('metaLine').textContent =
+  `ID: ${meta.id || '-'} | SURFACE: ${meta.boardSurface || 'fine-cork'} | PRESET: ${meta.boardPreset || 'standard'} | MOOD: ${meta.mood || '-'} | SCORE: ${meta.musicProfile || 'noir-investigation'} | ASPECT: ${meta.aspect || '16:9'} | DURATION: ${(meta.duration || 0).toFixed(1)}s | SHOTS: ${DATA.shots.length}`;
+const cb = document.getElementById('contBadge');
+const ok = DATA.continuity && DATA.continuity.ok !== false;
+cb.className = 'badge ' + (ok ? 'ok' : 'warn');
+cb.textContent = ok ? 'CONTINUITY PASS' : `CONTINUITY ISSUES (${(DATA.continuity.issues || []).length})`;
+
+const moves = [...new Set(DATA.shots.map(s => s.move))];
+const mf = document.getElementById('moveFilter');
+const sf = document.getElementById('sideFilter');
+for (const m of moves) {
+  const o = document.createElement('option');
+  o.value = m; o.textContent = m; mf.appendChild(o);
+}
+
+let filtered = DATA.shots.slice();
+let activeIdx = 0;
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+
+function render() {
+  const mv = mf.value;
+  const sd = sf.value;
+  const q = document.getElementById('searchBox').value.trim().toLowerCase();
+  filtered = DATA.shots.filter(s => {
+    if (mv && s.move !== mv) return false;
+    if (sd && (s.side || 'front') !== sd) return false;
+    if (!q) return true;
+    return [s.name, s.move, s.side, s.focusTarget, s.framing || '', s.spotlightEntity || '', s.caption, s.narrationText, ...(s.eventsInWindow || [])]
+      .join(' ').toLowerCase().includes(q);
+  });
+  const grid = document.getElementById('grid');
+  grid.innerHTML = filtered.map((s, i) => {
+    const side = (s.side || 'front').toLowerCase();
+    const mvClass = 'mv-' + String(s.move || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+    const frameTag = s.framing ? ` (${esc(s.framing)})` : '';
+    const autoTag = s.semanticPose ? ' [auto]' : '';
+    return `
+    <article class="card">
+      <div class="card-top">
+        <div class="left-meta">
+          <span class="num">${s.index}</span>
+          <span class="ts">${s.start.toFixed(1)}s - ${(s.start + s.duration).toFixed(1)}s (hero ${s.heroTime.toFixed(2)}s)</span>
+        </div>
+        <div class="pill-group">
+          <span class="side-pill ${side === 'back' ? 'back' : ''}">[${esc(side.toUpperCase())}]</span>
+          <span class="pill ${mvClass}">[${esc(s.move.toUpperCase())}]</span>
+        </div>
+      </div>
+      <div class="thumb-wrap" data-idx="${i}">
+        <img src="${esc(s.imgSrc)}" alt="Shot ${s.index}" loading="lazy" />
+      </div>
+      <div class="card-body">
+        <div class="shot-name">
+          <span>${esc(s.name)}</span>
+          <span class="focal">-> ${esc(s.focusTarget)}${frameTag}${autoTag}</span>
+        </div>
+        <div class="specs">
+          <span><b>Lens:</b> FOV ${s.fov}deg</span>
+          <span><b>DoF:</b> f/${Number(s.aperture).toFixed(1)}</span>
+          <span><b>Roll:</b> ${Number(s.rollDeg).toFixed(1)}deg</span>
+          <span><b>Trans:</b> ${esc(s.transition)} / ${esc(s.easing)}</span>
+        </div>
+        <div class="events">${(s.eventsInWindow || []).map(e => `<span class="ev-tag">${esc(e)}</span>`).join('') || '<span class="ev-tag">visible: ' + s.visibleCount + '</span>'}</div>
+        ${(s.narrationText || s.caption) ? `<div class="narration">${esc(s.narrationText || s.caption)}</div>` : ''}
+      </div>
+    </article>
+  `;
+  }).join('');
+  grid.querySelectorAll('.thumb-wrap').forEach(el => {
+    el.addEventListener('click', () => openModal(Number(el.dataset.idx)));
+  });
+}
+
+function openModal(idx) {
+  if (!filtered.length) return;
+  activeIdx = (idx + filtered.length) % filtered.length;
+  const s = filtered[activeIdx];
+  const side = (s.side || 'front').toUpperCase();
+  document.getElementById('modalImg').src = s.imgSrc;
+  document.getElementById('modalCap').textContent = `${s.index} — ${s.name} [${side} | ${s.move.toUpperCase()}] @ ${s.heroTime.toFixed(2)}s`;
+  document.getElementById('modal').classList.add('open');
+}
+
+mf.addEventListener('change', render);
+sf.addEventListener('change', render);
+document.getElementById('searchBox').addEventListener('input', render);
+document.getElementById('closeBtn').addEventListener('click', () => document.getElementById('modal').classList.remove('open'));
+document.getElementById('prevBtn').addEventListener('click', () => openModal(activeIdx - 1));
+document.getElementById('nextBtn').addEventListener('click', () => openModal(activeIdx + 1));
+document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') e.target.classList.remove('open'); });
+window.addEventListener('keydown', e => {
+  if (!document.getElementById('modal').classList.contains('open')) return;
+  if (e.key === 'Escape') document.getElementById('modal').classList.remove('open');
+  if (e.key === 'ArrowLeft') openModal(activeIdx - 1);
+  if (e.key === 'ArrowRight') openModal(activeIdx + 1);
+});
+render();
+</script>
+</body>
+</html>

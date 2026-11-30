@@ -1,0 +1,41 @@
+{
+  "sheet": "../mood_comparison.png",
+  "mode": "strip",
+  "blind": false,
+  "seed": 2332440512,
+  "reference": null,
+  "labels": {
+    "noir-tungsten": "../moods/noir-tungsten.png",
+    "cold-case": "../moods/cold-case.png",
+    "amber-archive": "../moods/amber-archive.png",
+    "night-raid": "../moods/night-raid.png"
+  },
+  "order": [
+    {
+      "label": "noir-tungsten",
+      "file": "../moods/noir-tungsten.png",
+      "role": "candidate",
+      "sha256": "1873deac3123e4a48a27e8f9ea4a758172257f4ddc755eeb5f7b04de495d1165"
+    },
+    {
+      "label": "cold-case",
+      "file": "../moods/cold-case.png",
+      "role": "candidate",
+      "sha256": "d04101860cf4108e0f57e671bc9a2bfe93ccfcc0d200b216bd33117e41093834"
+    },
+    {
+      "label": "amber-archive",
+      "file": "../moods/amber-archive.png",
+      "role": "candidate",
+      "sha256": "3593dd0ec66241be2282a3f78249d35e5f731c43759532ba6e10dbe84dad9257"
+    },
+    {
+      "label": "night-raid",
+      "file": "../moods/night-raid.png",
+      "role": "candidate",
+      "sha256": "714f6a639d8aea3e36cc5eb743c9b503c171d47ebc787ad11536565dd88adfc5"
+    }
+  ],
+  "panelHeight": 540,
+  "crops": []
+}

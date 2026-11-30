@@ -1,0 +1,803 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://casefile.local/schema/case.schema.json",
+  "title": "CaseFile Case Manifest (v3.0)",
+  "description": "Single-source-of-truth manifest schema for CaseFile v3.0 investigative boards: multi-surface boards (fine-cork, dark-felt, slate-board), wide/mega-wall track lighting, semantic auto-layout, entities & spotlight isolation, contradiction/cut/unpin lifecycle, 18 evidence types, semantic portrait-native camera & rack-focus, word-synced narration, and chaptered rendering. Fully backward-compatible with v1/v2 manifests.",
+  "type": "object",
+  "required": ["meta", "board", "evidence", "connections", "shots"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["id", "title", "mood", "duration"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$",
+          "description": "Unique identifier slug for the case."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Primary title of the case."
+        },
+        "subtitle": {
+          "type": "string",
+          "default": "",
+          "description": "Optional secondary descriptor or case file number."
+        },
+        "mood": {
+          "type": "string",
+          "enum": ["noir-tungsten", "cold-case", "amber-archive", "night-raid"],
+          "default": "noir-tungsten",
+          "description": "Lighting and color-grading preset."
+        },
+        "musicProfile": {
+          "type": "string",
+          "enum": [
+            "noir-investigation",
+            "horror-dread",
+            "mystery-curiosity",
+            "thriller-urgent",
+            "somber-tragic",
+            "uplifting-resolution",
+            "historical-archival"
+          ],
+          "default": "noir-investigation",
+          "description": "Primary procedural score profile for the case."
+        },
+        "quality": {
+          "type": "string",
+          "enum": ["low", "normal", "high"],
+          "default": "normal",
+          "description": "Render and procedural texture quality tier."
+        },
+        "codec": {
+          "type": "string",
+          "enum": ["h264", "h265"],
+          "default": "h264",
+          "description": "Target output video codec."
+        },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Total case timeline duration in seconds."
+        },
+        "fps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 240,
+          "default": 30,
+          "description": "Target output frames per second."
+        },
+        "aspect": {
+          "type": "string",
+          "enum": ["16:9", "9:16", "1:1", "4:5"],
+          "default": "16:9",
+          "description": "Target render aspect ratio."
+        },
+        "narrationMode": {
+          "type": "string",
+          "enum": ["silent", "tts", "external"],
+          "default": "silent",
+          "description": "Voiceover mode driving ducking and subtitle pacing."
+        },
+        "roomTone": {
+          "type": "string",
+          "enum": ["lamp_hum", "tape_hiss", "night_office", "distant_rain", "clock_tick", "none"],
+          "default": "lamp_hum",
+          "description": "Continuous ambient room-tone profile."
+        },
+        "externalMusic": {
+          "type": ["string", "null"],
+          "default": null,
+          "description": "Optional relative path to an external music stem."
+        },
+        "externalVoiceover": {
+          "type": ["string", "null"],
+          "default": null,
+          "description": "Optional relative path to an external voiceover audio file."
+        },
+        "seed": {
+          "type": "integer",
+          "default": 407,
+          "description": "Master deterministic PRNG seed."
+        }
+      }
+    },
+    "board": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preset": {
+          "type": "string",
+          "enum": ["compact", "standard", "wide", "mega-wall"],
+          "default": "standard"
+        },
+        "surface": {
+          "type": "string",
+          "enum": ["fine-cork", "dark-felt", "slate-board"],
+          "default": "fine-cork"
+        },
+        "trackLamps": {
+          "oneOf": [
+            { "type": "boolean" },
+            { "type": "integer", "minimum": 1, "maximum": 5 },
+            { "type": "array", "items": { "$ref": "#/$defs/vec3" } },
+            { "type": "null" }
+          ],
+          "default": null
+        },
+        "portraitMode": {
+          "type": "string",
+          "enum": ["auto", "pan-strip", "fill-height", "vertical-board"],
+          "default": "auto"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 16,
+          "description": "Corkboard width in world units."
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 10,
+          "description": "Corkboard height in world units."
+        },
+        "corkSeed": {
+          "type": "integer",
+          "default": 42,
+          "description": "Deterministic seed for procedural cork grain and wear."
+        },
+        "autoSize": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically expand board bounds to enclose all evidence items with margin."
+        },
+        "doubleSided": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable a double-sided pivoting corkboard supporting front and back evidence."
+        },
+        "zones": {
+          "type": "array",
+          "default": [],
+          "items": { "$ref": "#/$defs/boardZone" },
+          "description": "Optional named spatial layout zones on the corkboard."
+        },
+        "flips": {
+          "type": "array",
+          "default": [],
+          "items": { "$ref": "#/$defs/boardFlip" },
+          "description": "Optional timed 180-degree board flip events between front and back faces."
+        }
+      }
+    },
+    "boards": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Optional multi-board studio array: 1..N independent framed physical boards in the same 3D detective room (each with its own id, surface, preset/dimensions, doubleSided flips, zones, and overhead lamp). Falls back to single `board` when omitted.",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "default": "" },
+          "preset": { "type": "string", "enum": ["compact", "standard", "wide", "mega-wall"], "default": "standard" },
+          "surface": { "type": "string", "enum": ["fine-cork", "dark-felt", "slate-board"], "default": "fine-cork" },
+          "width": { "type": "number", "exclusiveMinimum": 0 },
+          "height": { "type": "number", "exclusiveMinimum": 0 },
+          "offset": { "oneOf": [{ "$ref": "#/$defs/vec3" }, { "type": "null" }], "default": null },
+          "corkSeed": { "type": "integer", "default": 42 },
+          "doubleSided": { "type": "boolean", "default": false },
+          "flips": { "type": "array", "default": [], "items": { "$ref": "#/$defs/boardFlip" } },
+          "zones": { "type": "array", "default": [], "items": { "$ref": "#/$defs/boardZone" } }
+        }
+      }
+    },
+    "entities": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string" },
+          "role": { "type": "string", "default": "" },
+          "kind": { "type": "string", "enum": ["person", "organization", "location", "account", "event", "artifact"], "default": "person" },
+          "faction": { "type": ["string", "null"], "default": null },
+          "color": { "type": "string", "default": "#a8161a" },
+          "portraitId": { "type": ["string", "null"], "default": null },
+          "aliases": { "type": "array", "items": { "type": "string" }, "default": [] }
+        }
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "start", "end"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string" },
+          "start": { "type": "number", "minimum": 0 },
+          "end": { "type": "number", "exclusiveMinimum": 0 },
+          "boardPreset": { "type": ["string", "null"], "enum": ["compact", "standard", "wide", "mega-wall", null] },
+          "surface": { "type": ["string", "null"], "enum": ["fine-cork", "dark-felt", "slate-board", null] },
+          "mood": { "type": ["string", "null"], "enum": ["noir-tungsten", "cold-case", "amber-archive", "night-raid", null] }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidenceItem"
+      }
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/connectionItem"
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/shotItem"
+      }
+    },
+    "titles": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/titleItem"
+      }
+    },
+    "audioCues": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/audioCueItem"
+      }
+    },
+    "subtitles": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/subtitleItem"
+      }
+    },
+    "mediaCache": {
+      "type": "object",
+      "default": {},
+      "additionalProperties": {
+        "$ref": "#/$defs/mediaCacheEntry"
+      },
+      "description": "Map keyed by evidenceId tracking resolved local, AI, or procedural media assets."
+    }
+  },
+  "$defs": {
+    "vec2": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "vec3": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "vec4": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "boardZone": {
+      "type": "object",
+      "required": ["name", "bounds"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "bounds": {
+          "$ref": "#/$defs/vec4",
+          "description": "Axis-aligned zone bounds [x0, y0, x1, y1] in board world units."
+        }
+      }
+    },
+    "boardFlip": {
+      "type": "object",
+      "required": ["id", "t", "toSide"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "t": { "type": "number", "minimum": 0 },
+        "duration": { "type": "number", "exclusiveMinimum": 0, "default": 1.4 },
+        "toSide": { "type": "string", "enum": ["back", "front"] }
+      }
+    },
+    "wearSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "crinkle": { "type": "number", "minimum": 0, "maximum": 1, "default": 0 },
+        "dogEar": { "type": "number", "minimum": 0, "maximum": 1, "default": 0 },
+        "stains": { "type": "number", "minimum": 0, "maximum": 1, "default": 0 },
+        "stapleMarks": { "type": "boolean", "default": false },
+        "creaseCount": { "type": "integer", "minimum": 0, "maximum": 3, "default": 0 }
+      }
+    },
+    "annotationItem": {
+      "type": "object",
+      "required": ["type", "shape", "startAt"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "boardId": { "type": ["string", "null"], "default": null, "description": "Target board id when using multi-board `boards[]`." },
+        "type": {
+          "type": "string",
+          "enum": ["highlighter", "grease_pencil", "black_marker", "pen", "stamp"]
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "highlight",
+            "circle",
+            "cross",
+            "arrow",
+            "question",
+            "redact",
+            "strikeout",
+            "underline",
+            "bracket",
+            "margin_note",
+            "stamp"
+          ]
+        },
+        "color": { "type": ["string", "null"], "default": null },
+        "text": { "type": ["string", "null"], "default": null },
+        "startAt": { "type": "number", "minimum": 0 },
+        "duration": { "type": ["number", "null"], "exclusiveMinimum": 0, "default": 0.8 },
+        "targetLine": {
+          "oneOf": [
+            { "type": "integer", "minimum": 0 },
+            { "type": "string" },
+            { "type": "null" }
+          ],
+          "default": null
+        },
+        "box": {
+          "oneOf": [
+            { "$ref": "#/$defs/vec4" },
+            { "type": "null" }
+          ],
+          "default": null,
+          "description": "Normalized [x, y, w, h] annotation box on the evidence surface."
+        }
+      }
+    },
+    "evidenceItem": {
+      "type": "object",
+      "required": ["id", "type", "size", "enterAt"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "boardId": { "type": ["string", "null"], "default": null, "description": "Target board id when using multi-board `boards[]`." },
+        "type": {
+          "type": "string",
+          "enum": [
+            "manila_folder",
+            "typed_document",
+            "newspaper_clipping",
+            "polaroid",
+            "sticky_note",
+            "mystery_card",
+            "map_schematic",
+            "evidence_bag",
+            "receipt",
+            "tape_strip",
+            "call_log",
+            "chat_printout",
+            "bank_statement",
+            "id_card",
+            "audio_cassette",
+            "contradiction_card",
+            "folded_route_map",
+            "multi_page_dossier"
+          ]
+        },
+        "side": {
+          "type": "string",
+          "enum": ["front", "back"],
+          "default": "front",
+          "description": "Which board face holds this evidence item."
+        },
+        "behind": {
+          "type": "boolean",
+          "default": false,
+          "description": "When false (default), chronological enterAt dominates Z-stacking so later items sit cleanly on top; set true to explicitly tuck behind earlier items."
+        },
+        "mass": {
+          "type": ["number", "null"],
+          "minimum": 0.1,
+          "maximum": 3.0,
+          "default": null,
+          "description": "Physical mass (0.1..3.0) governing spring settle and impact physics; defaults per evidence type."
+        },
+        "pos": {
+          "oneOf": [
+            { "$ref": "#/$defs/vec2" },
+            { "type": "null" }
+          ],
+          "default": null
+        },
+        "zone": { "type": ["string", "null"], "default": null },
+        "cluster": { "type": ["string", "null"], "default": null },
+        "attachTo": { "type": ["string", "null"], "default": null },
+        "relation": {
+          "type": ["string", "null"],
+          "enum": ["below", "above", "left", "right", "near", "overlap", null],
+          "default": null
+        },
+        "order": { "type": ["number", "null"], "default": null },
+        "autoLayout": { "type": "boolean", "default": false },
+        "entityIds": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "default": []
+        },
+        "unpinAt": { "type": ["number", "null"], "minimum": 0, "default": null },
+        "exitAt": { "type": ["number", "null"], "minimum": 0, "default": null },
+        "replaceWith": { "type": ["string", "null"], "default": null },
+        "pages": { "type": ["array", "null"], "default": null },
+        "pageFlipAt": {
+          "type": ["array", "null"],
+          "items": { "type": "number", "minimum": 0 },
+          "default": null
+        },
+        "wordTrigger": { "type": ["object", "null"], "default": null },
+        "rotDeg": { "type": "number", "default": 0 },
+        "size": {
+          "type": "array",
+          "items": { "type": "number", "exclusiveMinimum": 0 },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "layer": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "default": 0
+        },
+        "pinColor": {
+          "type": "string",
+          "enum": ["crimson", "brass", "black", "ivory", "yellow", "red", "blue", "green", "white"],
+          "default": "crimson"
+        },
+        "pinBounce": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable arc flight and micro-bounce on cork impact."
+        },
+        "fastener": {
+          "type": "string",
+          "enum": ["pushpin", "masking_tape", "paperclip", "staple"],
+          "default": "pushpin",
+          "description": "Physical fastening hardware holding the item."
+        },
+        "bagProp": {
+          "type": ["string", "null"],
+          "enum": ["brass_key", "shell_casing", "receipt", "microfilm", "watch", "usb_drive", null],
+          "default": null,
+          "description": "Optional physical prop sealed inside an evidence_bag."
+        },
+        "postitColor": {
+          "type": ["string", "null"],
+          "enum": ["yellow", "pink", "red", "blue", "green", "orange", null],
+          "default": null,
+          "description": "Optional sticky-note paper tint preset."
+        },
+        "enterAt": { "type": "number", "minimum": 0 },
+        "enterStyle": {
+          "type": "string",
+          "enum": ["pin_slam", "folder_open", "slide_in"],
+          "default": "pin_slam"
+        },
+        "openAt": { "type": ["number", "null"], "minimum": 0, "default": null },
+        "highlightAt": { "type": ["number", "null"], "minimum": 0, "default": null },
+        "highlightDur": { "type": ["number", "null"], "exclusiveMinimum": 0, "default": null },
+        "circleAt": { "type": ["number", "null"], "minimum": 0, "default": null },
+        "circleDur": { "type": ["number", "null"], "exclusiveMinimum": 0, "default": null },
+        "stampAt": { "type": ["number", "null"], "minimum": 0, "default": null },
+        "stampText": { "type": ["string", "null"], "default": null },
+        "wear": {
+          "oneOf": [
+            { "$ref": "#/$defs/wearSpec" },
+            { "type": "null" }
+          ],
+          "default": null
+        },
+        "annotations": {
+          "type": "array",
+          "default": [],
+          "items": { "$ref": "#/$defs/annotationItem" },
+          "description": "Timed v2 layered markups (highlighter, grease pencil, redaction marker, pen, stamp)."
+        },
+        "media": { "type": ["string", "null"], "default": null },
+        "photoStyle": {
+          "type": "string",
+          "enum": ["polaroid", "newsprint_halftone", "surveillance", "archival_gloss"],
+          "default": "polaroid"
+        },
+        "photoPreset": {
+          "type": ["string", "null"],
+          "enum": [
+            "crime_scene",
+            "suspect_male",
+            "suspect_female",
+            "suspect_elder",
+            "depot_night",
+            "freight_yard",
+            "surveillance_still",
+            "noir_silhouette",
+            "shadow_profile",
+            "cctv_corridor",
+            null
+          ],
+          "default": null
+        },
+        "content": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": true
+        }
+      }
+    },
+    "connectionItem": {
+      "type": "object",
+      "required": ["id", "fromId", "toId", "drawAt", "drawDur"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "fromId": { "type": "string", "minLength": 1 },
+        "toId": { "type": "string", "minLength": 1 },
+        "side": {
+          "type": "string",
+          "enum": ["front", "back"],
+          "default": "front"
+        },
+        "material": {
+          "type": "string",
+          "enum": ["yarn", "rubber_band", "twine", "chain"],
+          "default": "yarn"
+        },
+        "style": {
+          "type": "string",
+          "enum": ["solid", "conflict", "dashed"],
+          "default": "solid"
+        },
+        "conflictLabel": { "type": ["string", "null"], "default": null },
+        "cutAt": { "type": ["number", "null"], "minimum": 0, "default": null },
+        "wordTrigger": { "type": ["object", "null"], "default": null },
+        "color": {
+          "oneOf": [
+            { "type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" },
+            { "type": "string", "enum": ["red", "white", "yellow", "blue", "black", "tan", "silver"] }
+          ],
+          "default": "#a8161a",
+          "description": "Hex color (#rgb or #rrggbb) or named palette color."
+        },
+        "drawAt": { "type": "number", "minimum": 0 },
+        "drawDur": { "type": "number", "exclusiveMinimum": 0 },
+        "sag": { "type": "number", "minimum": 0, "default": 0.18 },
+        "thickness": { "type": "number", "exclusiveMinimum": 0, "default": 0.022 },
+        "zLift": { "type": "number", "minimum": 0, "default": 0.04 },
+        "pin1At": { "type": ["number", "null"], "minimum": 0, "default": null },
+        "wrapAt": { "type": ["number", "null"], "minimum": 0, "default": null },
+        "stretchAt": { "type": ["number", "null"], "minimum": 0, "default": null },
+        "stretchDur": { "type": ["number", "null"], "exclusiveMinimum": 0, "default": null },
+        "pin2At": { "type": ["number", "null"], "minimum": 0, "default": null },
+        "pin2Bounce": { "type": "boolean", "default": false }
+      }
+    },
+    "cameraPose": {
+      "type": "object",
+      "required": ["pos", "target"],
+      "additionalProperties": false,
+      "properties": {
+        "pos": { "$ref": "#/$defs/vec3" },
+        "target": { "$ref": "#/$defs/vec3" }
+      }
+    },
+    "shotItem": {
+      "type": "object",
+      "required": ["id", "name", "start", "duration", "move"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "start": { "type": "number", "minimum": 0 },
+        "duration": { "type": "number", "exclusiveMinimum": 0 },
+        "move": {
+          "type": "string",
+          "enum": [
+            "establishing",
+            "dolly-in",
+            "string-track",
+            "whip-pan",
+            "dutch-glide",
+            "orbit-inspect",
+            "pullback-reveal",
+            "chronological-pan",
+            "snap-zoom",
+            "over-pin-orbit",
+            "board-flip-follow",
+            "rack-focus",
+            "panoramic-sweep"
+          ]
+        },
+        "side": {
+          "type": "string",
+          "enum": ["front", "back"],
+          "default": "front"
+        },
+        "boardId": { "type": ["string", "null"], "default": null, "description": "Target board id when framing a specific board in multi-board `boards[]`." },
+        "focusBoard": { "type": ["string", "null"], "default": null },
+        "from": {
+          "oneOf": [
+            { "$ref": "#/$defs/cameraPose" },
+            { "type": "null" }
+          ],
+          "default": null
+        },
+        "to": {
+          "oneOf": [
+            { "$ref": "#/$defs/cameraPose" },
+            { "type": "null" }
+          ],
+          "default": null
+        },
+        "focus": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "$ref": "#/$defs/vec2" },
+            { "type": "null" }
+          ],
+          "default": null
+        },
+        "compare": {
+          "oneOf": [
+            { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 2 },
+            { "type": "null" }
+          ],
+          "default": null
+        },
+        "framing": {
+          "type": ["string", "null"],
+          "enum": ["macro", "tight", "medium", "two-shot", "cluster", "wide", "panoramic", null],
+          "default": null
+        },
+        "spotlightEntity": { "type": ["string", "null"], "default": null },
+        "foregroundId": { "type": ["string", "null"], "default": null },
+        "rackFocusAt": { "type": ["number", "null"], "minimum": 0, "default": null },
+        "rackFocusDur": { "type": ["number", "null"], "exclusiveMinimum": 0, "default": 0.8 },
+        "portraitMode": {
+          "type": "string",
+          "enum": ["auto", "pan-strip", "fill-height", "vertical-board"],
+          "default": "auto"
+        },
+        "trackConnectionId": { "type": ["string", "null"], "default": null },
+        "focusEvidenceId": { "type": ["string", "null"], "default": null },
+        "targetBounds": {
+          "oneOf": [
+            { "$ref": "#/$defs/vec2" },
+            { "type": "null" }
+          ],
+          "default": null
+        },
+        "fov": { "type": "number", "exclusiveMinimum": 0, "maximum": 140, "default": 34 },
+        "rollDeg": { "type": "number", "default": 0 },
+        "aperture": { "type": "number", "minimum": 0, "default": 1.0 },
+        "transition": {
+          "type": "string",
+          "enum": ["cut", "smooth"],
+          "default": "smooth"
+        },
+        "easing": {
+          "type": "string",
+          "enum": ["quintic", "easeInOut", "linear"],
+          "default": "quintic"
+        },
+        "caption": { "type": "string", "default": "" }
+      }
+    },
+    "titleItem": {
+      "type": "object",
+      "required": ["id", "start", "duration", "style", "line1"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "start": { "type": "number", "minimum": 0 },
+        "duration": { "type": "number", "exclusiveMinimum": 0 },
+        "style": {
+          "type": "string",
+          "enum": ["chapter", "lower_third", "date_stamp", "final_card"]
+        },
+        "line1": { "type": "string" },
+        "line2": { "type": "string", "default": "" },
+        "typewriter": { "type": "boolean", "default": false }
+      }
+    },
+    "audioCueItem": {
+      "type": "object",
+      "required": ["t", "type", "value", "duration"],
+      "additionalProperties": false,
+      "properties": {
+        "t": { "type": "number", "minimum": 0 },
+        "type": {
+          "type": "string",
+          "enum": ["tension", "riser", "silence_drop", "reveal_hit", "archive_clip", "music_profile"]
+        },
+        "value": { "type": "number", "minimum": 0, "maximum": 1 },
+        "duration": { "type": "number", "minimum": 0 },
+        "clipPath": { "type": ["string", "null"], "default": null },
+        "diegeticFx": {
+          "type": ["string", "null"],
+          "enum": ["telephone", "cassette", "police_radio", null],
+          "default": null
+        },
+        "profile": {
+          "type": ["string", "null"],
+          "enum": [
+            "noir-investigation",
+            "horror-dread",
+            "mystery-curiosity",
+            "thriller-urgent",
+            "somber-tragic",
+            "uplifting-resolution",
+            "historical-archival",
+            null
+          ],
+          "default": null,
+          "description": "Target procedural music profile when type is 'music_profile'."
+        }
+      }
+    },
+    "subtitleItem": {
+      "type": "object",
+      "required": ["id", "start", "end", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "start": { "type": "number", "minimum": 0 },
+        "end": { "type": "number", "exclusiveMinimum": 0 },
+        "text": { "type": "string" },
+        "speaker": { "type": ["string", "null"], "default": null },
+        "pauseBefore": { "type": "number", "minimum": 0, "default": 0 },
+        "pauseAfter": { "type": "number", "minimum": 0, "default": 0 }
+      }
+    },
+    "mediaCacheEntry": {
+      "type": "object",
+      "required": ["path", "hash", "source", "generatedAfterGate2"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "hash": { "type": "string", "minLength": 1 },
+        "source": {
+          "type": "string",
+          "enum": ["local", "ai", "procedural"]
+        },
+        "generatedAfterGate2": { "type": "boolean" }
+      }
+    }
+  }
+}

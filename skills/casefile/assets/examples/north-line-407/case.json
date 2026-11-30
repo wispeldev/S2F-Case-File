@@ -1,0 +1,1989 @@
+{
+  "meta": {
+    "id": "north-line-407",
+    "title": "THE NORTH LINE — CASE #407",
+    "subtitle": "NORTHERN RAIL ARCHIVE // 14 NOV 1994",
+    "mood": "noir-tungsten",
+    "musicProfile": "noir-investigation",
+    "quality": "normal",
+    "codec": "h264",
+    "duration": 36.2,
+    "fps": 30,
+    "aspect": "16:9",
+    "narrationMode": "silent",
+    "roomTone": "lamp_hum",
+    "externalMusic": null,
+    "externalVoiceover": null,
+    "seed": 407
+  },
+  "board": {
+    "preset": "standard",
+    "surface": "fine-cork",
+    "portraitMode": "auto",
+    "width": 16,
+    "height": 10,
+    "corkSeed": 42,
+    "autoSize": false,
+    "doubleSided": true,
+    "zones": [
+      {
+        "name": "Opening Dossier & Physical Evidence",
+        "bounds": [
+          -7.4,
+          -4.4,
+          -0.4,
+          4.4
+        ]
+      },
+      {
+        "name": "Suspect Conspiracy Web",
+        "bounds": [
+          -0.4,
+          -4.4,
+          7.4,
+          4.4
+        ]
+      }
+    ],
+    "flips": [
+      {
+        "id": "flip_verdict",
+        "t": 25.0,
+        "duration": 1.8,
+        "toSide": "back"
+      }
+    ]
+  },
+  "entities": [
+    {
+      "id": "ent_vance",
+      "name": "Arthur Vance",
+      "role": "Acting Customs Inspector",
+      "kind": "person",
+      "faction": "Northern Rail Customs",
+      "color": "#a8161a",
+      "portraitId": "ev_suspect_vance",
+      "aliases": [
+        "A. Vance",
+        "Customs Chief",
+        "FILE #112-V"
+      ]
+    },
+    {
+      "id": "ent_rostova",
+      "name": "Elena Rostova",
+      "role": "Freight Broker",
+      "kind": "person",
+      "faction": "Zurich Freight Syndicate",
+      "color": "#274c77",
+      "portraitId": "ev_suspect_rostova",
+      "aliases": [
+        "E. Rostova",
+        "FILE #209-R"
+      ]
+    },
+    {
+      "id": "ent_switch7",
+      "name": "Switch 7 Master Key",
+      "role": "Yard Track Override Key (Item #04)",
+      "kind": "artifact",
+      "faction": "North Depot Yard",
+      "color": "#c9a227",
+      "portraitId": "ev_key_bag",
+      "aliases": [
+        "ITEM #04",
+        "Switch 7",
+        "Seal #8841"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "act_1_investigation",
+      "title": "Act I — Investigation & Conspiracy Web",
+      "start": 0.0,
+      "end": 25.0,
+      "boardPreset": "standard",
+      "surface": "fine-cork",
+      "mood": "noir-tungsten"
+    },
+    {
+      "id": "act_2_verdict",
+      "title": "Act II — The Verdict & Resolution",
+      "start": 25.0,
+      "end": 36.2,
+      "boardPreset": "standard",
+      "surface": "fine-cork",
+      "mood": "noir-tungsten"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_folder",
+      "type": "manila_folder",
+      "side": "front",
+      "behind": false,
+      "mass": 1.8,
+      "pos": [
+        -4.65,
+        1.45
+      ],
+      "rotDeg": -3.2,
+      "size": [
+        2.75,
+        3.35
+      ],
+      "layer": 0,
+      "pinColor": "brass",
+      "pinBounce": false,
+      "fastener": "pushpin",
+      "enterAt": 3.35,
+      "enterStyle": "folder_open",
+      "openAt": 4.15,
+      "wear": {
+        "crinkle": 0.22,
+        "dogEar": 0.35,
+        "stains": 0.18,
+        "stapleMarks": true,
+        "creaseCount": 1
+      },
+      "content": {
+        "tabLabel": "CASE #407",
+        "header": "NORTHERN RAIL CUSTOMS",
+        "docket": "NRL-407-B",
+        "title": "NIGHT FREIGHT DISPATCH",
+        "subtitle": "Courier Vanished — Mile 47",
+        "stampText": "EVIDENCE",
+        "notes": "02:14 — Switch 7 manual override.\n02:27 — Courier satchel missing.\nManifest #407-B altered in red ink."
+      },
+      "entityIds": [
+        "ent_switch7"
+      ]
+    },
+    {
+      "id": "ev_tape_label",
+      "type": "tape_strip",
+      "side": "front",
+      "behind": false,
+      "mass": 0.12,
+      "pos": [
+        -4.65,
+        3.45
+      ],
+      "rotDeg": -1.6,
+      "size": [
+        1.85,
+        0.38
+      ],
+      "layer": 1,
+      "pinColor": "ivory",
+      "fastener": "masking_tape",
+      "enterAt": 3.85,
+      "enterStyle": "slide_in",
+      "content": {
+        "text": "ACT I — NORTH DEPOT"
+      }
+    },
+    {
+      "id": "ev_crime_scene",
+      "type": "polaroid",
+      "side": "front",
+      "behind": false,
+      "mass": 0.9,
+      "pos": [
+        -2.05,
+        2.05
+      ],
+      "rotDeg": 4.2,
+      "size": [
+        2.05,
+        2.45
+      ],
+      "layer": 1,
+      "pinColor": "crimson",
+      "fastener": "masking_tape",
+      "enterAt": 4.45,
+      "enterStyle": "pin_slam",
+      "photoStyle": "polaroid",
+      "photoPreset": "depot_night",
+      "content": {
+        "caption": "CRIME SCENE — North Depot",
+        "date": "14 NOV 1994",
+        "cautionTape": true,
+        "cautionText": "CRIME SCENE — DO NOT CROSS"
+      },
+      "entityIds": [
+        "ent_switch7"
+      ]
+    },
+    {
+      "id": "ev_clipping_early",
+      "type": "newspaper_clipping",
+      "side": "front",
+      "behind": false,
+      "mass": 0.5,
+      "pos": [
+        -5.15,
+        -2.05
+      ],
+      "rotDeg": -2.8,
+      "size": [
+        2.95,
+        2.4
+      ],
+      "layer": 1,
+      "pinColor": "black",
+      "fastener": "pushpin",
+      "enterAt": 5.0,
+      "enterStyle": "pin_slam",
+      "wear": {
+        "crinkle": 0.45,
+        "dogEar": 0.28,
+        "stains": 0.35,
+        "stapleMarks": false,
+        "creaseCount": 2
+      },
+      "photoStyle": "newsprint_halftone",
+      "photoPreset": "crime_scene",
+      "content": {
+        "masthead": "METRO CHRONICLE",
+        "edition": "MORNING FINAL",
+        "date": "15 NOVEMBER 1994",
+        "headline": "COURIER VANISHES ON NORTH LINE",
+        "subhead": "Yard floodlights cut before midnight freight cleared Switch 7",
+        "caption": "Depot siding cordoned off at 03:40.",
+        "body": "Railway police sealed Platform 4 before dawn after a sealed courier satchel disappeared between North Depot and Yard Switch 7. Customs records list Car 19 as empty despite heavy axle telemetry."
+      },
+      "entityIds": [
+        "ent_switch7"
+      ]
+    },
+    {
+      "id": "ev_key_bag",
+      "type": "evidence_bag",
+      "side": "front",
+      "behind": false,
+      "mass": 1.4,
+      "pos": [
+        -2.15,
+        -1.65
+      ],
+      "rotDeg": -2.0,
+      "size": [
+        1.95,
+        2.45
+      ],
+      "layer": 2,
+      "pinColor": "yellow",
+      "pinBounce": true,
+      "fastener": "pushpin",
+      "bagProp": "brass_key",
+      "enterAt": 5.55,
+      "enterStyle": "pin_slam",
+      "content": {
+        "header": "CHAIN OF CUSTODY",
+        "itemNo": "ITEM #04",
+        "caseNo": "CASE #407",
+        "title": "ITEM #04 — SWITCH 7 MASTER KEY",
+        "date": "14 NOV 1994",
+        "officer": "DET. H. MERCER // LOCKED"
+      },
+      "entityIds": [
+        "ent_switch7",
+        "ent_vance"
+      ]
+    },
+    {
+      "id": "ev_fuel_receipt",
+      "type": "receipt",
+      "side": "front",
+      "behind": false,
+      "mass": 0.2,
+      "pos": [
+        -0.72,
+        -0.35
+      ],
+      "rotDeg": 5.2,
+      "size": [
+        1.15,
+        2.45
+      ],
+      "layer": 2,
+      "pinColor": "ivory",
+      "fastener": "paperclip",
+      "enterAt": 6.05,
+      "enterStyle": "slide_in",
+      "wear": {
+        "crinkle": 0.48,
+        "dogEar": 0.22,
+        "stains": 0.22,
+        "stapleMarks": false,
+        "creaseCount": 2
+      },
+      "content": {
+        "merchant": "NORTH DEPOT FUEL — 02:11",
+        "address": "YARD ACCESS GATE B",
+        "register": "PUMP #02  TRN 4071",
+        "date": "14/11/1994  02:11",
+        "items": [
+          {
+            "label": "DIESEL FUEL 40L",
+            "price": "36.80"
+          },
+          {
+            "label": "BOLT CUTTERS",
+            "price": "24.50"
+          },
+          {
+            "label": "HEAVY TAPE",
+            "price": "3.70"
+          }
+        ],
+        "total": "$65.00",
+        "payment": "CASH — NO PLATE LOGGED"
+      },
+      "entityIds": [
+        "ent_vance"
+      ]
+    },
+    {
+      "id": "ev_customs_report",
+      "type": "typed_document",
+      "side": "front",
+      "behind": false,
+      "mass": 0.45,
+      "pos": [
+        -3.65,
+        0.72
+      ],
+      "rotDeg": -4.2,
+      "size": [
+        2.45,
+        3.05
+      ],
+      "layer": 2,
+      "pinColor": "red",
+      "fastener": "staple",
+      "enterAt": 7.45,
+      "enterStyle": "slide_in",
+      "wear": {
+        "crinkle": 0.26,
+        "dogEar": 0.36,
+        "stains": 0.22,
+        "stapleMarks": true,
+        "creaseCount": 1
+      },
+      "annotations": [
+        {
+          "id": "ann_hl_manifest",
+          "type": "highlighter",
+          "shape": "highlight",
+          "color": "yellow",
+          "startAt": 7.9,
+          "duration": 1.1,
+          "targetLine": "MANIFEST #407-B"
+        },
+        {
+          "id": "ann_hl_discrepancy",
+          "type": "highlighter",
+          "shape": "highlight",
+          "color": "pink",
+          "startAt": 8.75,
+          "duration": 1.0,
+          "targetLine": "Discrepancy"
+        },
+        {
+          "id": "ann_pen_underline",
+          "type": "pen",
+          "shape": "underline",
+          "color": "navy",
+          "startAt": 9.35,
+          "duration": 0.75,
+          "targetLine": "Switch 7"
+        },
+        {
+          "id": "ann_pen_margin",
+          "type": "pen",
+          "shape": "margin_note",
+          "color": "navy",
+          "text": "Vance signed 02:12!",
+          "startAt": 9.7,
+          "duration": 0.9,
+          "box": [
+            0.46,
+            0.66,
+            0.48,
+            0.16
+          ]
+        }
+      ],
+      "content": {
+        "agency": "PORT & RAIL CUSTOMS BUREAU",
+        "docket": "FORM 407-B",
+        "date": "14 NOV 1994",
+        "title": "NORTH LINE CARGO AUDIT",
+        "body": "Car 19 departed North Depot at 02:14.\nMANIFEST #407-B — UNACCOUNTED CARGO.\nDiscrepancy: 3 bullion crates missing.\nSwitch 7 seal #8841 cut from inside.",
+        "signature": "A. Vance (Acting Inspector)"
+      },
+      "entityIds": [
+        "ent_vance",
+        "ent_switch7"
+      ]
+    },
+    {
+      "id": "ev_mystery_center",
+      "type": "mystery_card",
+      "side": "front",
+      "behind": false,
+      "mass": 0.55,
+      "pos": [
+        0.45,
+        0.55
+      ],
+      "rotDeg": -1.6,
+      "size": [
+        1.75,
+        2.25
+      ],
+      "layer": 2,
+      "pinColor": "red",
+      "pinBounce": true,
+      "fastener": "pushpin",
+      "enterAt": 11.9,
+      "enterStyle": "pin_slam",
+      "content": {
+        "header": "CASE #407 NEXUS",
+        "symbol": "?",
+        "subtitle": "WHO SIGNED FORM 407-B?",
+        "accentColor": "#a8161a"
+      },
+      "entityIds": [
+        "ent_switch7"
+      ]
+    },
+    {
+      "id": "ev_suspect_vance",
+      "type": "polaroid",
+      "side": "front",
+      "behind": false,
+      "mass": 0.9,
+      "pos": [
+        2.75,
+        2.0
+      ],
+      "rotDeg": -4.8,
+      "size": [
+        2.05,
+        2.45
+      ],
+      "layer": 3,
+      "pinColor": "red",
+      "pinBounce": true,
+      "fastener": "pushpin",
+      "enterAt": 12.45,
+      "enterStyle": "pin_slam",
+      "photoStyle": "polaroid",
+      "photoPreset": "noir_silhouette",
+      "content": {
+        "caption": "Arthur Vance — Customs Chief",
+        "date": "FILE #112-V"
+      },
+      "entityIds": [
+        "ent_vance"
+      ]
+    },
+    {
+      "id": "ev_suspect_rostova",
+      "type": "polaroid",
+      "side": "front",
+      "behind": false,
+      "mass": 0.9,
+      "pos": [
+        2.55,
+        -1.05
+      ],
+      "rotDeg": 4.4,
+      "size": [
+        2.0,
+        2.4
+      ],
+      "layer": 3,
+      "pinColor": "blue",
+      "fastener": "pushpin",
+      "enterAt": 13.05,
+      "enterStyle": "pin_slam",
+      "photoStyle": "archival_gloss",
+      "photoPreset": "shadow_profile",
+      "content": {
+        "caption": "Elena Rostova — Freight Broker",
+        "date": "FILE #209-R"
+      },
+      "entityIds": [
+        "ent_rostova"
+      ]
+    },
+    {
+      "id": "ev_witness_still",
+      "type": "polaroid",
+      "side": "front",
+      "behind": false,
+      "mass": 0.9,
+      "pos": [
+        5.55,
+        1.95
+      ],
+      "rotDeg": 3.1,
+      "size": [
+        2.0,
+        2.38
+      ],
+      "layer": 2,
+      "pinColor": "white",
+      "fastener": "pushpin",
+      "enterAt": 13.65,
+      "enterStyle": "pin_slam",
+      "photoStyle": "surveillance",
+      "photoPreset": "cctv_corridor",
+      "content": {
+        "caption": "CCTV Cam 04 — Witness Corridor",
+        "date": "02:17 AM",
+        "cameraLabel": "CAM-04  N-DEPOT",
+        "timestamp": "1994-11-14  02:17:09"
+      },
+      "entityIds": [
+        "ent_vance",
+        "ent_rostova"
+      ]
+    },
+    {
+      "id": "ev_note_yellow",
+      "type": "sticky_note",
+      "side": "front",
+      "behind": false,
+      "mass": 0.18,
+      "pos": [
+        0.85,
+        2.75
+      ],
+      "rotDeg": 6.5,
+      "size": [
+        1.28,
+        1.28
+      ],
+      "layer": 4,
+      "pinColor": "yellow",
+      "fastener": "pushpin",
+      "postitColor": "yellow",
+      "enterAt": 14.15,
+      "enterStyle": "pin_slam",
+      "content": {
+        "color": "yellow",
+        "text": "Vance alibi unverified 02:10–02:40"
+      },
+      "entityIds": [
+        "ent_vance"
+      ]
+    },
+    {
+      "id": "ev_note_pink",
+      "type": "sticky_note",
+      "side": "front",
+      "behind": false,
+      "mass": 0.18,
+      "pos": [
+        3.95,
+        0.95
+      ],
+      "rotDeg": -6.2,
+      "size": [
+        1.18,
+        1.18
+      ],
+      "layer": 4,
+      "pinColor": "green",
+      "fastener": "pushpin",
+      "postitColor": "pink",
+      "enterAt": 14.55,
+      "enterStyle": "pin_slam",
+      "content": {
+        "color": "pink",
+        "text": "Wire cleared 01:55 — Zurich"
+      },
+      "entityIds": [
+        "ent_rostova"
+      ]
+    },
+    {
+      "id": "ev_note_blue",
+      "type": "sticky_note",
+      "side": "front",
+      "behind": false,
+      "mass": 0.18,
+      "pos": [
+        0.65,
+        -2.25
+      ],
+      "rotDeg": 5.5,
+      "size": [
+        1.22,
+        1.22
+      ],
+      "layer": 4,
+      "pinColor": "blue",
+      "fastener": "pushpin",
+      "postitColor": "blue",
+      "enterAt": 14.95,
+      "enterStyle": "pin_slam",
+      "content": {
+        "color": "blue",
+        "text": "Switch 7 master key logged out!"
+      },
+      "entityIds": [
+        "ent_switch7"
+      ]
+    },
+    {
+      "id": "ev_ledger_clipping",
+      "type": "newspaper_clipping",
+      "side": "front",
+      "behind": false,
+      "mass": 0.5,
+      "pos": [
+        5.45,
+        -0.75
+      ],
+      "rotDeg": -3.2,
+      "size": [
+        2.85,
+        2.35
+      ],
+      "layer": 2,
+      "pinColor": "red",
+      "fastener": "pushpin",
+      "enterAt": 16.35,
+      "enterStyle": "pin_slam",
+      "wear": {
+        "crinkle": 0.38,
+        "dogEar": 0.32,
+        "stains": 0.24,
+        "stapleMarks": false,
+        "creaseCount": 2
+      },
+      "photoStyle": "newsprint_halftone",
+      "photoPreset": "freight_yard",
+      "annotations": [
+        {
+          "id": "ann_ledger_circle",
+          "type": "grease_pencil",
+          "shape": "circle",
+          "color": "red",
+          "startAt": 17.45,
+          "duration": 1.25,
+          "targetLine": "headline"
+        }
+      ],
+      "content": {
+        "masthead": "NORTHERN GAZETTE",
+        "edition": "SPECIAL EDITION",
+        "date": "16 NOVEMBER 1994",
+        "headline": "SHIPPING LEDGER VANISHES",
+        "subhead": "Customs safe opened without forced entry",
+        "caption": "North Freight Yard, Track 7.",
+        "body": "The master shipping ledger covering Car 19 disappeared from the bonded vault hours before federal auditors arrived at North Depot."
+      },
+      "entityIds": [
+        "ent_rostova",
+        "ent_switch7"
+      ]
+    },
+    {
+      "id": "ev_dark_polaroid",
+      "type": "polaroid",
+      "side": "front",
+      "behind": false,
+      "mass": 0.9,
+      "pos": [
+        6.15,
+        -2.7
+      ],
+      "rotDeg": 4.2,
+      "size": [
+        1.75,
+        2.1
+      ],
+      "layer": 3,
+      "pinColor": "white",
+      "fastener": "pushpin",
+      "enterAt": 16.95,
+      "enterStyle": "pin_slam",
+      "photoStyle": "archival_gloss",
+      "photoPreset": "suspect_elder",
+      "annotations": [
+        {
+          "id": "ann_white_question",
+          "type": "grease_pencil",
+          "shape": "question",
+          "color": "white",
+          "startAt": 17.95,
+          "duration": 1.1,
+          "targetLine": "photo"
+        }
+      ],
+      "content": {
+        "caption": "Unidentified Yard Figure",
+        "date": "02:22 AM"
+      },
+      "entityIds": [
+        "ent_vance"
+      ]
+    },
+    {
+      "id": "ev_witness_memo",
+      "type": "call_log",
+      "side": "front",
+      "behind": false,
+      "mass": 0.4,
+      "entityIds": [
+        "ent_vance",
+        "ent_rostova",
+        "ent_switch7"
+      ],
+      "pos": [
+        3.35,
+        -2.6
+      ],
+      "rotDeg": 3.4,
+      "size": [
+        2.2,
+        2.4
+      ],
+      "layer": 3,
+      "pinColor": "brass",
+      "fastener": "pushpin",
+      "enterAt": 17.25,
+      "enterStyle": "slide_in",
+      "wear": {
+        "crinkle": 0.2,
+        "dogEar": 0.25,
+        "stains": 0.16,
+        "stapleMarks": true,
+        "creaseCount": 1
+      },
+      "annotations": [
+        {
+          "id": "ann_redact_witness",
+          "type": "black_marker",
+          "shape": "redact",
+          "color": "#141312",
+          "startAt": 18.3,
+          "duration": 0.9,
+          "targetLine": "KOWALSKI"
+        }
+      ],
+      "content": {
+        "carrier": "NORTH RAIL HTS — SWITCHBOARD LOG",
+        "warrant": "HTS-407-W",
+        "subscriber": "A. VANCE // CUSTOMS",
+        "number": "+41 44 407 19 94",
+        "imei": "407-NORTH-DEPOT",
+        "period": "14 NOV 1994",
+        "calls": [
+          {
+            "caller": "VANCE-EXT",
+            "callee": "ZURICH-WIRE",
+            "timestamp": "14.11 01:55:12",
+            "duration": "02:18",
+            "tower": "ND-GATE-A",
+            "suspicious": true
+          },
+          {
+            "caller": "E. ROSTOVA",
+            "callee": "VANCE-EXT",
+            "timestamp": "14.11 02:11:04",
+            "duration": "00:46",
+            "tower": "ND-YARD-07",
+            "suspicious": true
+          },
+          {
+            "caller": "M. KOWALSKI",
+            "callee": "DISPATCH-01",
+            "timestamp": "14.11 02:14:39",
+            "duration": "01:05",
+            "tower": "ND-TOWER-7"
+          },
+          {
+            "caller": "VANCE-EXT",
+            "callee": "SIDING-407",
+            "timestamp": "14.11 02:23:18",
+            "duration": "00:32",
+            "tower": "ND-YARD-07",
+            "suspicious": true
+          },
+          {
+            "caller": "AUDIT-DESK",
+            "callee": "NORTH-DEPOT",
+            "timestamp": "14.11 05:40:00",
+            "duration": "03:11",
+            "tower": "HQ-CENTRAL"
+          }
+        ],
+        "footer": "WARRANT #407-HTS // VERIFIED"
+      }
+    },
+    {
+      "id": "ev_freight_map",
+      "type": "map_schematic",
+      "side": "front",
+      "behind": false,
+      "mass": 0.65,
+      "pos": [
+        -0.15,
+        -0.15
+      ],
+      "rotDeg": -1.4,
+      "size": [
+        3.2,
+        2.3
+      ],
+      "layer": 4,
+      "pinColor": "red",
+      "pinBounce": true,
+      "fastener": "pushpin",
+      "enterAt": 20.95,
+      "enterStyle": "pin_slam",
+      "highlightAt": 21.65,
+      "highlightDur": 1.5,
+      "wear": {
+        "crinkle": 0.24,
+        "dogEar": 0.2,
+        "stains": 0.18,
+        "stapleMarks": false,
+        "creaseCount": 2
+      },
+      "content": {
+        "title": "NORTHERN RAIL LINE — SECTOR 7",
+        "scaleLabel": "CAR 19 DIVERSION ROUTE",
+        "mapStyle": "parchment",
+        "animateRoute": true,
+        "stations": [
+          {
+            "name": "NORTH DEPOT",
+            "x": 0.16,
+            "y": 0.34,
+            "xMark": false
+          },
+          {
+            "name": "SWITCH 7",
+            "x": 0.48,
+            "y": 0.56,
+            "xMark": false
+          },
+          {
+            "name": "OLD SIDING 407",
+            "x": 0.8,
+            "y": 0.28,
+            "xMark": true
+          }
+        ]
+      },
+      "entityIds": [
+        "ent_switch7",
+        "ent_vance"
+      ]
+    },
+    {
+      "id": "ev_note_green",
+      "type": "sticky_note",
+      "side": "front",
+      "behind": false,
+      "mass": 0.18,
+      "pos": [
+        -1.55,
+        -2.55
+      ],
+      "rotDeg": -7.0,
+      "size": [
+        1.18,
+        1.18
+      ],
+      "layer": 5,
+      "pinColor": "green",
+      "fastener": "pushpin",
+      "postitColor": "green",
+      "enterAt": 21.55,
+      "enterStyle": "pin_slam",
+      "content": {
+        "color": "green",
+        "text": "Car 19 diverted to Siding 407!"
+      },
+      "entityIds": [
+        "ent_switch7"
+      ]
+    },
+    {
+      "id": "ev_back_vance",
+      "type": "polaroid",
+      "side": "back",
+      "behind": false,
+      "mass": 0.9,
+      "pos": [
+        -2.95,
+        0.35
+      ],
+      "rotDeg": -4.0,
+      "size": [
+        2.15,
+        2.6
+      ],
+      "layer": 1,
+      "pinColor": "red",
+      "pinBounce": true,
+      "fastener": "pushpin",
+      "enterAt": 27.35,
+      "enterStyle": "pin_slam",
+      "photoStyle": "polaroid",
+      "photoPreset": "noir_silhouette",
+      "content": {
+        "caption": "Arthur Vance — Indicted",
+        "date": "EXHIBIT A"
+      },
+      "entityIds": [
+        "ent_vance"
+      ]
+    },
+    {
+      "id": "ev_back_custody",
+      "type": "evidence_bag",
+      "side": "back",
+      "behind": false,
+      "mass": 1.4,
+      "pos": [
+        3.05,
+        0.35
+      ],
+      "rotDeg": 3.2,
+      "size": [
+        2.1,
+        2.6
+      ],
+      "layer": 1,
+      "pinColor": "brass",
+      "pinBounce": true,
+      "fastener": "pushpin",
+      "bagProp": "brass_key",
+      "enterAt": 27.7,
+      "enterStyle": "pin_slam",
+      "content": {
+        "header": "CUSTODY CARD — VERIFIED",
+        "itemNo": "ITEM #04",
+        "caseNo": "CASE #407",
+        "title": "SWITCH 7 MASTER KEY",
+        "date": "PRINT MATCH: A. VANCE",
+        "officer": "FORENSIC LAB // SEALED"
+      },
+      "entityIds": [
+        "ent_switch7",
+        "ent_vance"
+      ]
+    },
+    {
+      "id": "ev_back_tape",
+      "type": "tape_strip",
+      "side": "back",
+      "behind": false,
+      "mass": 0.12,
+      "pos": [
+        0.05,
+        2.35
+      ],
+      "rotDeg": 0.5,
+      "size": [
+        2.45,
+        0.42
+      ],
+      "layer": 2,
+      "pinColor": "ivory",
+      "fastener": "masking_tape",
+      "enterAt": 27.95,
+      "enterStyle": "slide_in",
+      "content": {
+        "text": "FINAL VERDICT — CASE #407"
+      }
+    },
+    {
+      "id": "ev_verdict_dossier",
+      "type": "typed_document",
+      "side": "back",
+      "behind": false,
+      "mass": 0.45,
+      "pos": [
+        0.05,
+        0.05
+      ],
+      "rotDeg": -0.8,
+      "size": [
+        2.85,
+        3.55
+      ],
+      "layer": 2,
+      "pinColor": "crimson",
+      "fastener": "pushpin",
+      "enterAt": 28.1,
+      "enterStyle": "pin_slam",
+      "wear": {
+        "crinkle": 0.18,
+        "dogEar": 0.24,
+        "stains": 0.14,
+        "stapleMarks": true,
+        "creaseCount": 1
+      },
+      "annotations": [
+        {
+          "id": "ann_stamp_guilty",
+          "type": "stamp",
+          "shape": "stamp",
+          "color": "#a8161a",
+          "text": "GUILTY",
+          "startAt": 29.95,
+          "duration": 0.28,
+          "box": [
+            0.18,
+            0.42,
+            0.56,
+            0.22
+          ]
+        },
+        {
+          "id": "ann_stamp_confidential",
+          "type": "stamp",
+          "shape": "stamp",
+          "color": "#222938",
+          "text": "CONFIDENTIAL",
+          "startAt": 30.15,
+          "duration": 0.25,
+          "box": [
+            0.42,
+            0.64,
+            0.5,
+            0.14
+          ]
+        }
+      ],
+      "content": {
+        "agency": "SPECIAL PROSECUTOR — RAIL TRIBUNAL",
+        "docket": "VERDICT #407-FINAL",
+        "date": "19 DEC 1994",
+        "title": "FINAL DETERMINATION — CAR 19",
+        "body": "Forensic prints on Switch 7 Master Key\nmatch Acting Inspector Arthur Vance.\nCustoms Manifest #407-B falsified.\nBullion crates recovered at Siding 407.\nConviction entered on all counts.",
+        "signature": "Chief Magistrate E. Harlan"
+      },
+      "entityIds": [
+        "ent_vance",
+        "ent_switch7"
+      ]
+    },
+    {
+      "id": "ev_back_note",
+      "type": "sticky_note",
+      "side": "back",
+      "behind": false,
+      "mass": 0.18,
+      "entityIds": [
+        "ent_switch7"
+      ],
+      "pos": [
+        -2.75,
+        -2.05
+      ],
+      "rotDeg": -4.8,
+      "size": [
+        1.32,
+        1.32
+      ],
+      "layer": 3,
+      "pinColor": "yellow",
+      "fastener": "pushpin",
+      "postitColor": "orange",
+      "enterAt": 28.45,
+      "enterStyle": "pin_slam",
+      "content": {
+        "color": "orange",
+        "text": "Siding 407 bullion recovered 19 Dec"
+      }
+    },
+    {
+      "id": "ev_back_contradiction",
+      "type": "contradiction_card",
+      "side": "back",
+      "behind": false,
+      "mass": 0.72,
+      "entityIds": [
+        "ent_vance",
+        "ent_switch7"
+      ],
+      "pos": [
+        2.95,
+        -1.92
+      ],
+      "rotDeg": 1.8,
+      "size": [
+        2.45,
+        1.52
+      ],
+      "layer": 3,
+      "pinColor": "crimson",
+      "fastener": "pushpin",
+      "enterAt": 28.25,
+      "enterStyle": "pin_slam",
+      "wear": {
+        "crinkle": 0.14,
+        "dogEar": 0.16,
+        "stains": 0.1,
+        "stapleMarks": false,
+        "creaseCount": 1
+      },
+      "content": {
+        "header": "ALIBI CONTRADICTION BRIEF",
+        "docket": "CONFLICT #407",
+        "leftLabel": "VANCE DEPOSITION",
+        "leftSource": "SWORN LOG • 14 NOV 09:00",
+        "statementA": "\"Cleared North Depot at 01:50 AM; never accessed Switch 7.\"",
+        "rightLabel": "FORENSIC RECORD",
+        "rightSource": "HTS + CAM-04 + LAB • 02:14",
+        "evidenceB": "02:11 depot call, 02:17 Cam-04 entry & Switch 7 key prints match Vance.",
+        "verdict": "ALIBI REFUTED — ≠ 02:14 TIMELINE"
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "conn_01",
+      "fromId": "ev_folder",
+      "toId": "ev_key_bag",
+      "side": "front",
+      "material": "twine",
+      "color": "tan",
+      "drawAt": 5.95,
+      "drawDur": 0.85,
+      "pin1At": 5.95,
+      "wrapAt": 6.06,
+      "stretchAt": 6.18,
+      "stretchDur": 0.52,
+      "pin2At": 6.7,
+      "pin2Bounce": false,
+      "sag": 0.2,
+      "thickness": 0.022,
+      "zLift": 0.04
+    },
+    {
+      "id": "conn_02",
+      "fromId": "ev_customs_report",
+      "toId": "ev_key_bag",
+      "side": "front",
+      "material": "yarn",
+      "color": "red",
+      "drawAt": 10.45,
+      "drawDur": 0.95,
+      "pin1At": 10.45,
+      "wrapAt": 10.58,
+      "stretchAt": 10.72,
+      "stretchDur": 0.56,
+      "pin2At": 11.28,
+      "pin2Bounce": true,
+      "sag": 0.16,
+      "thickness": 0.022,
+      "zLift": 0.042
+    },
+    {
+      "id": "conn_03",
+      "fromId": "ev_key_bag",
+      "toId": "ev_mystery_center",
+      "side": "front",
+      "material": "rubber_band",
+      "color": "tan",
+      "drawAt": 12.15,
+      "drawDur": 0.85,
+      "pin1At": 12.15,
+      "wrapAt": 12.26,
+      "stretchAt": 12.38,
+      "stretchDur": 0.48,
+      "pin2At": 12.86,
+      "pin2Bounce": true,
+      "sag": 0.025,
+      "thickness": 0.018,
+      "zLift": 0.045
+    },
+    {
+      "id": "conn_04",
+      "fromId": "ev_mystery_center",
+      "toId": "ev_suspect_vance",
+      "side": "front",
+      "material": "yarn",
+      "color": "red",
+      "drawAt": 12.85,
+      "drawDur": 0.9,
+      "pin1At": 12.85,
+      "wrapAt": 12.97,
+      "stretchAt": 13.1,
+      "stretchDur": 0.55,
+      "pin2At": 13.65,
+      "pin2Bounce": true,
+      "sag": 0.18,
+      "thickness": 0.022,
+      "zLift": 0.045
+    },
+    {
+      "id": "conn_05",
+      "fromId": "ev_mystery_center",
+      "toId": "ev_suspect_rostova",
+      "side": "front",
+      "material": "rubber_band",
+      "color": "red",
+      "drawAt": 13.55,
+      "drawDur": 0.85,
+      "pin1At": 13.55,
+      "wrapAt": 13.66,
+      "stretchAt": 13.78,
+      "stretchDur": 0.48,
+      "pin2At": 14.26,
+      "pin2Bounce": false,
+      "sag": 0.03,
+      "thickness": 0.018,
+      "zLift": 0.045
+    },
+    {
+      "id": "conn_06",
+      "fromId": "ev_suspect_vance",
+      "toId": "ev_witness_still",
+      "side": "front",
+      "material": "yarn",
+      "style": "conflict",
+      "conflictLabel": "≠ 02:14",
+      "color": "red",
+      "drawAt": 14.35,
+      "drawDur": 0.9,
+      "pin1At": 14.35,
+      "wrapAt": 14.47,
+      "stretchAt": 14.6,
+      "stretchDur": 0.56,
+      "pin2At": 15.16,
+      "pin2Bounce": false,
+      "sag": 0.17,
+      "thickness": 0.022,
+      "zLift": 0.045
+    },
+    {
+      "id": "conn_07",
+      "fromId": "ev_suspect_rostova",
+      "toId": "ev_ledger_clipping",
+      "side": "front",
+      "material": "yarn",
+      "color": "red",
+      "drawAt": 16.5,
+      "drawDur": 1.65,
+      "pin1At": 16.5,
+      "wrapAt": 16.68,
+      "stretchAt": 16.88,
+      "stretchDur": 1.15,
+      "pin2At": 18.03,
+      "pin2Bounce": true,
+      "sag": 0.2,
+      "thickness": 0.024,
+      "zLift": 0.048
+    },
+    {
+      "id": "conn_08",
+      "fromId": "ev_ledger_clipping",
+      "toId": "ev_witness_memo",
+      "side": "front",
+      "material": "yarn",
+      "color": "white",
+      "drawAt": 18.45,
+      "drawDur": 0.85,
+      "pin1At": 18.45,
+      "wrapAt": 18.56,
+      "stretchAt": 18.68,
+      "stretchDur": 0.52,
+      "pin2At": 19.2,
+      "pin2Bounce": false,
+      "sag": 0.16,
+      "thickness": 0.022,
+      "zLift": 0.048
+    },
+    {
+      "id": "conn_09",
+      "fromId": "ev_freight_map",
+      "toId": "ev_clipping_early",
+      "side": "front",
+      "material": "yarn",
+      "color": "red",
+      "drawAt": 22.1,
+      "drawDur": 0.95,
+      "pin1At": 22.1,
+      "wrapAt": 22.23,
+      "stretchAt": 22.37,
+      "stretchDur": 0.58,
+      "pin2At": 22.95,
+      "pin2Bounce": false,
+      "sag": 0.22,
+      "thickness": 0.024,
+      "zLift": 0.05
+    },
+    {
+      "id": "conn_10",
+      "fromId": "ev_back_vance",
+      "toId": "ev_verdict_dossier",
+      "side": "back",
+      "material": "yarn",
+      "color": "red",
+      "drawAt": 28.4,
+      "drawDur": 0.9,
+      "pin1At": 28.4,
+      "wrapAt": 28.52,
+      "stretchAt": 28.65,
+      "stretchDur": 0.54,
+      "pin2At": 29.19,
+      "pin2Bounce": true,
+      "sag": 0.16,
+      "thickness": 0.024,
+      "zLift": 0.048
+    },
+    {
+      "id": "conn_11",
+      "fromId": "ev_back_custody",
+      "toId": "ev_verdict_dossier",
+      "side": "back",
+      "material": "chain",
+      "color": "silver",
+      "drawAt": 28.6,
+      "drawDur": 0.95,
+      "pin1At": 28.6,
+      "wrapAt": 28.72,
+      "stretchAt": 28.86,
+      "stretchDur": 0.58,
+      "pin2At": 29.44,
+      "pin2Bounce": false,
+      "sag": 0.22,
+      "thickness": 0.026,
+      "zLift": 0.05
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot_01",
+      "name": "Empty Corkboard Establishing",
+      "side": "front",
+      "start": 0.0,
+      "duration": 3.2,
+      "move": "establishing",
+      "from": {
+        "pos": [
+          0.0,
+          0.72,
+          20.5
+        ],
+        "target": [
+          0.0,
+          0.55,
+          0.0
+        ]
+      },
+      "to": {
+        "pos": [
+          0.0,
+          0.52,
+          19.4
+        ],
+        "target": [
+          0.0,
+          0.45,
+          0.0
+        ]
+      },
+      "targetBounds": [
+        17.4,
+        11.2
+      ],
+      "fov": 35,
+      "rollDeg": 0.0,
+      "aperture": 0.6,
+      "transition": "smooth",
+      "easing": "quintic",
+      "caption": "Empty fine-pressed corkboard inside the weathered dark walnut frame under the overhead dome lamp."
+    },
+    {
+      "id": "shot_02",
+      "name": "Opening Dossier, Key Bag & Receipt",
+      "side": "front",
+      "start": 3.2,
+      "duration": 4.2,
+      "move": "dolly-in",
+      "from": {
+        "pos": [
+          0.0,
+          0.52,
+          19.4
+        ],
+        "target": [
+          0.0,
+          0.45,
+          0.0
+        ]
+      },
+      "to": {
+        "pos": [
+          -3.3,
+          0.15,
+          7.6
+        ],
+        "target": [
+          -3.3,
+          0.15,
+          0.0
+        ]
+      },
+      "focusEvidenceId": "ev_folder",
+      "targetBounds": [
+        6.8,
+        5.4
+      ],
+      "fov": 34,
+      "rollDeg": -1.5,
+      "aperture": 0.9,
+      "transition": "smooth",
+      "easing": "quintic",
+      "caption": "Heavy manila dossier opens beside the taped Polaroid, Metro Chronicle clipping, bulging brass-key bag, and fuel receipt."
+    },
+    {
+      "id": "shot_03",
+      "name": "Dutch Macro Customs Audit & Pen Markups",
+      "side": "front",
+      "start": 7.4,
+      "duration": 4.4,
+      "move": "dutch-glide",
+      "from": {
+        "pos": [
+          -3.3,
+          0.15,
+          7.6
+        ],
+        "target": [
+          -3.3,
+          0.15,
+          0.0
+        ]
+      },
+      "to": {
+        "pos": [
+          -3.95,
+          -0.15,
+          4.15
+        ],
+        "target": [
+          -3.1,
+          0.42,
+          0.08
+        ]
+      },
+      "focusEvidenceId": "ev_customs_report",
+      "targetBounds": [
+        4.2,
+        3.6
+      ],
+      "fov": 32,
+      "rollDeg": -6.5,
+      "aperture": 1.45,
+      "transition": "smooth",
+      "easing": "quintic",
+      "caption": "Yellow and pink highlighters, navy ballpoint underline, and handwritten margin note mark Customs Form 407-B."
+    },
+    {
+      "id": "shot_04",
+      "name": "Whip Pan to Darkroom Suspect Web",
+      "side": "front",
+      "start": 11.8,
+      "duration": 4.6,
+      "move": "whip-pan",
+      "from": {
+        "pos": [
+          -3.95,
+          -0.15,
+          4.15
+        ],
+        "target": [
+          -3.1,
+          0.42,
+          0.08
+        ]
+      },
+      "to": {
+        "pos": [
+          2.85,
+          0.95,
+          8.85
+        ],
+        "target": [
+          2.75,
+          0.85,
+          0.08
+        ]
+      },
+      "focusEvidenceId": "ev_suspect_vance",
+      "spotlightEntity": "ent_vance",
+      "targetBounds": [
+        8.4,
+        6.2
+      ],
+      "fov": 34,
+      "rollDeg": 1.5,
+      "aperture": 1.22,
+      "transition": "smooth",
+      "easing": "quintic",
+      "caption": "Entity spotlight isolates Arthur Vance's contradiction web, ≠ 02:14 conflict link to CCTV Cam-04, and 4-stage cords."
+    },
+    {
+      "id": "shot_05",
+      "name": "String Track to Vanished Ledger & Redaction",
+      "side": "front",
+      "start": 16.4,
+      "duration": 4.4,
+      "move": "string-track",
+      "from": {
+        "pos": [
+          2.85,
+          0.95,
+          8.85
+        ],
+        "target": [
+          2.75,
+          0.85,
+          0.08
+        ]
+      },
+      "to": {
+        "pos": [
+          4.65,
+          -1.9,
+          6.25
+        ],
+        "target": [
+          4.75,
+          -1.9,
+          0.14
+        ]
+      },
+      "trackConnectionId": "conn_07",
+      "focusEvidenceId": "ev_ledger_clipping",
+      "targetBounds": [
+        6.4,
+        4.9
+      ],
+      "fov": 32,
+      "rollDeg": 2.0,
+      "aperture": 1.25,
+      "transition": "smooth",
+      "easing": "quintic",
+      "caption": "Red grease-pencil circle on the vanished ledger, white grease-pencil question mark, and black-marker witness redaction."
+    },
+    {
+      "id": "shot_06",
+      "name": "Chronological Glide Across Conspiracy Web & Map",
+      "side": "front",
+      "start": 20.8,
+      "duration": 3.8,
+      "move": "chronological-pan",
+      "from": {
+        "pos": [
+          4.65,
+          -1.9,
+          6.25
+        ],
+        "target": [
+          4.75,
+          -1.9,
+          0.14
+        ]
+      },
+      "to": {
+        "pos": [
+          -0.15,
+          0.25,
+          11.2
+        ],
+        "target": [
+          0.05,
+          0.2,
+          0.14
+        ]
+      },
+      "focusEvidenceId": "ev_freight_map",
+      "targetBounds": [
+        11.2,
+        7.2
+      ],
+      "fov": 35,
+      "rollDeg": 4.2,
+      "aperture": 1.35,
+      "transition": "smooth",
+      "easing": "easeInOut",
+      "caption": "Shallow-DoF glide across the dense front-side web and Car 19 diversion route as score shifts to thriller-urgent."
+    },
+    {
+      "id": "shot_07",
+      "name": "Physical 180-Degree X-Axis Board Flip",
+      "side": "back",
+      "start": 24.6,
+      "duration": 2.8,
+      "move": "board-flip-follow",
+      "from": {
+        "pos": [
+          -0.15,
+          0.25,
+          11.2
+        ],
+        "target": [
+          0.05,
+          0.2,
+          0.14
+        ]
+      },
+      "to": {
+        "pos": [
+          0.0,
+          0.35,
+          11.8
+        ],
+        "target": [
+          0.0,
+          0.25,
+          0.0
+        ]
+      },
+      "targetBounds": [
+        15.8,
+        10.4
+      ],
+      "fov": 35,
+      "rollDeg": 0.0,
+      "aperture": 0.7,
+      "transition": "smooth",
+      "easing": "quintic",
+      "caption": "Camera pulls back smoothly as the heavy walnut corkboard rotates physically 180 degrees onto its clean back side."
+    },
+    {
+      "id": "shot_08",
+      "name": "Back-Side Verdict Dossier & GUILTY Stamp",
+      "side": "back",
+      "start": 27.4,
+      "duration": 4.6,
+      "move": "snap-zoom",
+      "from": {
+        "pos": [
+          0.0,
+          0.35,
+          11.8
+        ],
+        "target": [
+          0.0,
+          0.25,
+          0.0
+        ]
+      },
+      "to": {
+        "pos": [
+          0.05,
+          -0.12,
+          8.65
+        ],
+        "target": [
+          0.05,
+          -0.12,
+          0.08
+        ]
+      },
+      "focusEvidenceId": "ev_verdict_dossier",
+      "targetBounds": [
+        9.4,
+        6.2
+      ],
+      "fov": 33,
+      "rollDeg": 0.0,
+      "aperture": 1.15,
+      "transition": "smooth",
+      "easing": "quintic",
+      "caption": "Vance silhouette, Switch 7 key bag, and alibi contradiction card lock around the Verdict Dossier as GUILTY slams."
+    },
+    {
+      "id": "shot_09",
+      "name": "Symmetrical Verdict Board Pullback Reveal",
+      "side": "back",
+      "start": 32.0,
+      "duration": 4.2,
+      "move": "pullback-reveal",
+      "from": {
+        "pos": [
+          0.05,
+          -0.12,
+          8.65
+        ],
+        "target": [
+          0.05,
+          -0.12,
+          0.08
+        ]
+      },
+      "to": {
+        "pos": [
+          0.0,
+          0.5,
+          19.5
+        ],
+        "target": [
+          0.0,
+          0.45,
+          0.0
+        ]
+      },
+      "targetBounds": [
+        17.4,
+        11.2
+      ],
+      "fov": 35,
+      "rollDeg": 0.0,
+      "aperture": 0.65,
+      "transition": "smooth",
+      "easing": "quintic",
+      "caption": "Symmetrical pullback reveals the closed Verdict Board under the overhead dome lamp."
+    }
+  ],
+  "titles": [
+    {
+      "id": "title_open",
+      "start": 0.25,
+      "duration": 2.8,
+      "style": "chapter",
+      "line1": "CASE #407 — THE NORTH LINE",
+      "line2": "NORTHERN RAIL ARCHIVE // 14 NOV 1994",
+      "typewriter": true
+    },
+    {
+      "id": "title_stamp",
+      "start": 3.5,
+      "duration": 3.3,
+      "style": "date_stamp",
+      "line1": "14 NOVEMBER 1994 — 02:14",
+      "line2": "NORTH DEPOT // SWITCH 7",
+      "typewriter": false
+    },
+    {
+      "id": "title_suspects",
+      "start": 12.3,
+      "duration": 3.3,
+      "style": "lower_third",
+      "line1": "PERSONS OF INTEREST",
+      "line2": "VANCE // ROSTOVA // CAM-04",
+      "typewriter": true
+    },
+    {
+      "id": "title_final",
+      "start": 32.6,
+      "duration": 3.384,
+      "style": "lower_third",
+      "line1": "CASE #407 — CLOSED",
+      "line2": "NORTHERN RAIL TRIBUNAL // VERDICT: GUILTY",
+      "typewriter": false
+    }
+  ],
+  "audioCues": [
+    {
+      "t": 0.0,
+      "type": "tension",
+      "value": 0.18,
+      "duration": 3.2,
+      "clipPath": null,
+      "diegeticFx": null
+    },
+    {
+      "t": 3.2,
+      "type": "tension",
+      "value": 0.34,
+      "duration": 4.2,
+      "clipPath": null,
+      "diegeticFx": null
+    },
+    {
+      "t": 7.4,
+      "type": "tension",
+      "value": 0.5,
+      "duration": 4.4,
+      "clipPath": null,
+      "diegeticFx": null
+    },
+    {
+      "t": 11.8,
+      "type": "tension",
+      "value": 0.64,
+      "duration": 4.6,
+      "clipPath": null,
+      "diegeticFx": null
+    },
+    {
+      "t": 16.4,
+      "type": "tension",
+      "value": 0.78,
+      "duration": 4.4,
+      "clipPath": null,
+      "diegeticFx": null
+    },
+    {
+      "t": 20.8,
+      "type": "music_profile",
+      "profile": "thriller-urgent",
+      "value": 0.86,
+      "duration": 2.0,
+      "clipPath": null,
+      "diegeticFx": null
+    },
+    {
+      "t": 20.8,
+      "type": "tension",
+      "value": 0.86,
+      "duration": 3.8,
+      "clipPath": null,
+      "diegeticFx": null
+    },
+    {
+      "t": 24.6,
+      "type": "tension",
+      "value": 0.76,
+      "duration": 2.8,
+      "clipPath": null,
+      "diegeticFx": null
+    },
+    {
+      "t": 28.15,
+      "type": "riser",
+      "value": 0.88,
+      "duration": 1.5,
+      "clipPath": null,
+      "diegeticFx": null
+    },
+    {
+      "t": 29.68,
+      "type": "silence_drop",
+      "value": 0.0,
+      "duration": 0.26,
+      "clipPath": null,
+      "diegeticFx": null
+    },
+    {
+      "t": 29.95,
+      "type": "reveal_hit",
+      "value": 0.95,
+      "duration": 1.45,
+      "clipPath": null,
+      "diegeticFx": null
+    },
+    {
+      "t": 30.25,
+      "type": "music_profile",
+      "profile": "somber-tragic",
+      "value": 0.82,
+      "duration": 2.2,
+      "clipPath": null,
+      "diegeticFx": null
+    },
+    {
+      "t": 32.0,
+      "type": "tension",
+      "value": 0.48,
+      "duration": 4.4,
+      "clipPath": null,
+      "diegeticFx": null
+    }
+  ],
+  "subtitles": [
+    {
+      "id": "sub_01",
+      "start": 0.6,
+      "end": 3.0,
+      "text": "02:14 AM. A power failure blacks out North Depot along the Northern Rail Line.",
+      "speaker": null,
+      "pauseBefore": 0.2,
+      "pauseAfter": 0.2
+    },
+    {
+      "id": "sub_02",
+      "start": 3.6,
+      "end": 7.0,
+      "text": "Minutes after the grid drops, the night-freight courier disappears beside Switch 7.",
+      "speaker": null,
+      "pauseBefore": 0.2,
+      "pauseAfter": 0.2
+    },
+    {
+      "id": "sub_03",
+      "start": 7.7,
+      "end": 11.4,
+      "text": "Customs Form 407-B flags three bullion crates omitted from the inspector tally.",
+      "speaker": null,
+      "pauseBefore": 0.2,
+      "pauseAfter": 0.2
+    },
+    {
+      "id": "sub_04",
+      "start": 12.2,
+      "end": 16.0,
+      "text": "Inspector Arthur Vance and broker Elena Rostova cross depot CCTV at 02:17.",
+      "speaker": null,
+      "pauseBefore": 0.2,
+      "pauseAfter": 0.2
+    },
+    {
+      "id": "sub_05",
+      "start": 16.7,
+      "end": 20.3,
+      "text": "Hours before auditors arrive, the shipping ledger vanishes and the tower witness is redacted.",
+      "speaker": null,
+      "pauseBefore": 0.2,
+      "pauseAfter": 0.2
+    },
+    {
+      "id": "sub_06",
+      "start": 21.1,
+      "end": 24.2,
+      "text": "Yard telemetry proves Car 19 was secretly diverted onto Old Siding 407.",
+      "speaker": null,
+      "pauseBefore": 0.2,
+      "pauseAfter": 0.2
+    },
+    {
+      "id": "sub_07",
+      "start": 24.9,
+      "end": 27.1,
+      "text": "Behind the cover story lies the sealed tribunal record.",
+      "speaker": null,
+      "pauseBefore": 0.2,
+      "pauseAfter": 0.2
+    },
+    {
+      "id": "sub_08",
+      "start": 27.8,
+      "end": 31.6,
+      "text": "Prints on Switch 7's master key match Arthur Vance. Verdict: Guilty.",
+      "speaker": null,
+      "pauseBefore": 0.2,
+      "pauseAfter": 0.2
+    },
+    {
+      "id": "sub_09",
+      "start": 32.3,
+      "end": 34.7,
+      "text": "The bullion was recovered at Siding 407. Case #407 is closed.",
+      "speaker": null,
+      "pauseBefore": 0.2,
+      "pauseAfter": 0.2
+    }
+  ],
+  "mediaCache": {}
+}

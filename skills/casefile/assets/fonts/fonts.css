@@ -1,0 +1,68 @@
+/*
+ * CaseFile Offline Font Registry (100% Local, Zero External CDN Dependencies)
+ * All bundled TrueType fonts are SIL Open Font License (OFL 1.1) and verified
+ * for full Turkish Latin-Extended glyph coverage (ğ Ğ ş Ş ı İ ö Ö ü Ü ç Ç).
+ *
+ * Font Lineage:
+ * - CaseTypewriter.ttf : IBM Plex Mono Regular (SIL OFL 1.1)
+ * - CaseNews.ttf       : PT Serif Regular (SIL OFL 1.1)
+ * - CaseNewsBold.ttf   : PT Serif Bold (SIL OFL 1.1)
+ * - CaseHand.ttf       : Patrick Hand Regular (SIL OFL 1.1)
+ * - CaseUI.ttf         : PT Sans Regular (SIL OFL 1.1)
+ * - CaseUIBold.ttf     : PT Sans Bold (SIL OFL 1.1)
+ */
+
+@font-face {
+  font-family: 'CaseTypewriter';
+  src: url('./CaseTypewriter.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'CaseNews';
+  src: url('./CaseNews.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'CaseNews';
+  src: url('./CaseNewsBold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'CaseHand';
+  src: url('./CaseHand.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'CaseUI';
+  src: url('./CaseUI.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'CaseUI';
+  src: url('./CaseUIBold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --cf-font-typewriter: 'CaseTypewriter', monospace;
+  --cf-font-news: 'CaseNews', serif;
+  --cf-font-hand: 'CaseHand', cursive, sans-serif;
+  --cf-font-ui: 'CaseUI', sans-serif;
+}

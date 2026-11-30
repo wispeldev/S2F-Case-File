@@ -1,0 +1,755 @@
+{
+  "version": 1,
+  "mode": "silent",
+  "words": [
+    {
+      "beatId": "sub_01",
+      "word": "02:14",
+      "norm": "0214",
+      "start": 0.6,
+      "end": 0.74
+    },
+    {
+      "beatId": "sub_01",
+      "word": "AM",
+      "norm": "am",
+      "start": 0.74,
+      "end": 0.908
+    },
+    {
+      "beatId": "sub_01",
+      "word": "A",
+      "norm": "a",
+      "start": 0.908,
+      "end": 0.978
+    },
+    {
+      "beatId": "sub_01",
+      "word": "power",
+      "norm": "power",
+      "start": 0.978,
+      "end": 1.153
+    },
+    {
+      "beatId": "sub_01",
+      "word": "failure",
+      "norm": "failure",
+      "start": 1.153,
+      "end": 1.398
+    },
+    {
+      "beatId": "sub_01",
+      "word": "blacks",
+      "norm": "blacks",
+      "start": 1.398,
+      "end": 1.608
+    },
+    {
+      "beatId": "sub_01",
+      "word": "out",
+      "norm": "out",
+      "start": 1.608,
+      "end": 1.713
+    },
+    {
+      "beatId": "sub_01",
+      "word": "North",
+      "norm": "north",
+      "start": 1.713,
+      "end": 1.887
+    },
+    {
+      "beatId": "sub_01",
+      "word": "Depot",
+      "norm": "depot",
+      "start": 1.887,
+      "end": 2.062
+    },
+    {
+      "beatId": "sub_01",
+      "word": "along",
+      "norm": "along",
+      "start": 2.062,
+      "end": 2.237
+    },
+    {
+      "beatId": "sub_01",
+      "word": "the",
+      "norm": "the",
+      "start": 2.237,
+      "end": 2.342
+    },
+    {
+      "beatId": "sub_01",
+      "word": "Northern",
+      "norm": "northern",
+      "start": 2.342,
+      "end": 2.622
+    },
+    {
+      "beatId": "sub_01",
+      "word": "Rail",
+      "norm": "rail",
+      "start": 2.622,
+      "end": 2.762
+    },
+    {
+      "beatId": "sub_01",
+      "word": "Line",
+      "norm": "line",
+      "start": 2.762,
+      "end": 3.0
+    },
+    {
+      "beatId": "sub_02",
+      "word": "Minutes",
+      "norm": "minutes",
+      "start": 3.6,
+      "end": 3.919
+    },
+    {
+      "beatId": "sub_02",
+      "word": "after",
+      "norm": "after",
+      "start": 3.919,
+      "end": 4.147
+    },
+    {
+      "beatId": "sub_02",
+      "word": "the",
+      "norm": "the",
+      "start": 4.147,
+      "end": 4.284
+    },
+    {
+      "beatId": "sub_02",
+      "word": "grid",
+      "norm": "grid",
+      "start": 4.284,
+      "end": 4.466
+    },
+    {
+      "beatId": "sub_02",
+      "word": "drops",
+      "norm": "drops",
+      "start": 4.466,
+      "end": 4.776
+    },
+    {
+      "beatId": "sub_02",
+      "word": "the",
+      "norm": "the",
+      "start": 4.776,
+      "end": 4.913
+    },
+    {
+      "beatId": "sub_02",
+      "word": "night-freight",
+      "norm": "nightfreight",
+      "start": 4.913,
+      "end": 5.46
+    },
+    {
+      "beatId": "sub_02",
+      "word": "courier",
+      "norm": "courier",
+      "start": 5.46,
+      "end": 5.779
+    },
+    {
+      "beatId": "sub_02",
+      "word": "disappears",
+      "norm": "disappears",
+      "start": 5.779,
+      "end": 6.234
+    },
+    {
+      "beatId": "sub_02",
+      "word": "beside",
+      "norm": "beside",
+      "start": 6.234,
+      "end": 6.508
+    },
+    {
+      "beatId": "sub_02",
+      "word": "Switch",
+      "norm": "switch",
+      "start": 6.508,
+      "end": 6.781
+    },
+    {
+      "beatId": "sub_02",
+      "word": "7",
+      "norm": "7",
+      "start": 6.781,
+      "end": 7.0
+    },
+    {
+      "beatId": "sub_03",
+      "word": "Customs",
+      "norm": "customs",
+      "start": 7.7,
+      "end": 8.076
+    },
+    {
+      "beatId": "sub_03",
+      "word": "Form",
+      "norm": "form",
+      "start": 8.076,
+      "end": 8.292
+    },
+    {
+      "beatId": "sub_03",
+      "word": "407-B",
+      "norm": "407b",
+      "start": 8.292,
+      "end": 8.507
+    },
+    {
+      "beatId": "sub_03",
+      "word": "flags",
+      "norm": "flags",
+      "start": 8.507,
+      "end": 8.776
+    },
+    {
+      "beatId": "sub_03",
+      "word": "three",
+      "norm": "three",
+      "start": 8.776,
+      "end": 9.044
+    },
+    {
+      "beatId": "sub_03",
+      "word": "bullion",
+      "norm": "bullion",
+      "start": 9.044,
+      "end": 9.421
+    },
+    {
+      "beatId": "sub_03",
+      "word": "crates",
+      "norm": "crates",
+      "start": 9.421,
+      "end": 9.744
+    },
+    {
+      "beatId": "sub_03",
+      "word": "omitted",
+      "norm": "omitted",
+      "start": 9.744,
+      "end": 10.12
+    },
+    {
+      "beatId": "sub_03",
+      "word": "from",
+      "norm": "from",
+      "start": 10.12,
+      "end": 10.335
+    },
+    {
+      "beatId": "sub_03",
+      "word": "the",
+      "norm": "the",
+      "start": 10.335,
+      "end": 10.497
+    },
+    {
+      "beatId": "sub_03",
+      "word": "inspector",
+      "norm": "inspector",
+      "start": 10.497,
+      "end": 10.981
+    },
+    {
+      "beatId": "sub_03",
+      "word": "tally",
+      "norm": "tally",
+      "start": 10.981,
+      "end": 11.4
+    },
+    {
+      "beatId": "sub_04",
+      "word": "Inspector",
+      "norm": "inspector",
+      "start": 12.2,
+      "end": 12.736
+    },
+    {
+      "beatId": "sub_04",
+      "word": "Arthur",
+      "norm": "arthur",
+      "start": 12.736,
+      "end": 13.093
+    },
+    {
+      "beatId": "sub_04",
+      "word": "Vance",
+      "norm": "vance",
+      "start": 13.093,
+      "end": 13.391
+    },
+    {
+      "beatId": "sub_04",
+      "word": "and",
+      "norm": "and",
+      "start": 13.391,
+      "end": 13.57
+    },
+    {
+      "beatId": "sub_04",
+      "word": "broker",
+      "norm": "broker",
+      "start": 13.57,
+      "end": 13.927
+    },
+    {
+      "beatId": "sub_04",
+      "word": "Elena",
+      "norm": "elena",
+      "start": 13.927,
+      "end": 14.225
+    },
+    {
+      "beatId": "sub_04",
+      "word": "Rostova",
+      "norm": "rostova",
+      "start": 14.225,
+      "end": 14.642
+    },
+    {
+      "beatId": "sub_04",
+      "word": "cross",
+      "norm": "cross",
+      "start": 14.642,
+      "end": 14.94
+    },
+    {
+      "beatId": "sub_04",
+      "word": "depot",
+      "norm": "depot",
+      "start": 14.94,
+      "end": 15.238
+    },
+    {
+      "beatId": "sub_04",
+      "word": "CCTV",
+      "norm": "cctv",
+      "start": 15.238,
+      "end": 15.476
+    },
+    {
+      "beatId": "sub_04",
+      "word": "at",
+      "norm": "at",
+      "start": 15.476,
+      "end": 15.595
+    },
+    {
+      "beatId": "sub_04",
+      "word": "02:17",
+      "norm": "0217",
+      "start": 15.595,
+      "end": 16.0
+    },
+    {
+      "beatId": "sub_05",
+      "word": "Hours",
+      "norm": "hours",
+      "start": 16.7,
+      "end": 16.918
+    },
+    {
+      "beatId": "sub_05",
+      "word": "before",
+      "norm": "before",
+      "start": 16.918,
+      "end": 17.179
+    },
+    {
+      "beatId": "sub_05",
+      "word": "auditors",
+      "norm": "auditors",
+      "start": 17.179,
+      "end": 17.528
+    },
+    {
+      "beatId": "sub_05",
+      "word": "arrive",
+      "norm": "arrive",
+      "start": 17.528,
+      "end": 17.868
+    },
+    {
+      "beatId": "sub_05",
+      "word": "the",
+      "norm": "the",
+      "start": 17.868,
+      "end": 17.999
+    },
+    {
+      "beatId": "sub_05",
+      "word": "shipping",
+      "norm": "shipping",
+      "start": 17.999,
+      "end": 18.347
+    },
+    {
+      "beatId": "sub_05",
+      "word": "ledger",
+      "norm": "ledger",
+      "start": 18.347,
+      "end": 18.609
+    },
+    {
+      "beatId": "sub_05",
+      "word": "vanishes",
+      "norm": "vanishes",
+      "start": 18.609,
+      "end": 18.958
+    },
+    {
+      "beatId": "sub_05",
+      "word": "and",
+      "norm": "and",
+      "start": 18.958,
+      "end": 19.088
+    },
+    {
+      "beatId": "sub_05",
+      "word": "the",
+      "norm": "the",
+      "start": 19.088,
+      "end": 19.219
+    },
+    {
+      "beatId": "sub_05",
+      "word": "tower",
+      "norm": "tower",
+      "start": 19.219,
+      "end": 19.437
+    },
+    {
+      "beatId": "sub_05",
+      "word": "witness",
+      "norm": "witness",
+      "start": 19.437,
+      "end": 19.742
+    },
+    {
+      "beatId": "sub_05",
+      "word": "is",
+      "norm": "is",
+      "start": 19.742,
+      "end": 19.829
+    },
+    {
+      "beatId": "sub_05",
+      "word": "redacted",
+      "norm": "redacted",
+      "start": 19.829,
+      "end": 20.3
+    },
+    {
+      "beatId": "sub_06",
+      "word": "Yard",
+      "norm": "yard",
+      "start": 21.1,
+      "end": 21.301
+    },
+    {
+      "beatId": "sub_06",
+      "word": "telemetry",
+      "norm": "telemetry",
+      "start": 21.301,
+      "end": 21.752
+    },
+    {
+      "beatId": "sub_06",
+      "word": "proves",
+      "norm": "proves",
+      "start": 21.752,
+      "end": 22.053
+    },
+    {
+      "beatId": "sub_06",
+      "word": "Car",
+      "norm": "car",
+      "start": 22.053,
+      "end": 22.204
+    },
+    {
+      "beatId": "sub_06",
+      "word": "19",
+      "norm": "19",
+      "start": 22.204,
+      "end": 22.304
+    },
+    {
+      "beatId": "sub_06",
+      "word": "was",
+      "norm": "was",
+      "start": 22.304,
+      "end": 22.454
+    },
+    {
+      "beatId": "sub_06",
+      "word": "secretly",
+      "norm": "secretly",
+      "start": 22.454,
+      "end": 22.856
+    },
+    {
+      "beatId": "sub_06",
+      "word": "diverted",
+      "norm": "diverted",
+      "start": 22.856,
+      "end": 23.257
+    },
+    {
+      "beatId": "sub_06",
+      "word": "onto",
+      "norm": "onto",
+      "start": 23.257,
+      "end": 23.458
+    },
+    {
+      "beatId": "sub_06",
+      "word": "Old",
+      "norm": "old",
+      "start": 23.458,
+      "end": 23.608
+    },
+    {
+      "beatId": "sub_06",
+      "word": "Siding",
+      "norm": "siding",
+      "start": 23.608,
+      "end": 23.909
+    },
+    {
+      "beatId": "sub_06",
+      "word": "407",
+      "norm": "407",
+      "start": 23.909,
+      "end": 24.2
+    },
+    {
+      "beatId": "sub_07",
+      "word": "Behind",
+      "norm": "behind",
+      "start": 24.9,
+      "end": 25.17
+    },
+    {
+      "beatId": "sub_07",
+      "word": "the",
+      "norm": "the",
+      "start": 25.17,
+      "end": 25.306
+    },
+    {
+      "beatId": "sub_07",
+      "word": "cover",
+      "norm": "cover",
+      "start": 25.306,
+      "end": 25.531
+    },
+    {
+      "beatId": "sub_07",
+      "word": "story",
+      "norm": "story",
+      "start": 25.531,
+      "end": 25.757
+    },
+    {
+      "beatId": "sub_07",
+      "word": "lies",
+      "norm": "lies",
+      "start": 25.757,
+      "end": 25.937
+    },
+    {
+      "beatId": "sub_07",
+      "word": "the",
+      "norm": "the",
+      "start": 25.937,
+      "end": 26.072
+    },
+    {
+      "beatId": "sub_07",
+      "word": "sealed",
+      "norm": "sealed",
+      "start": 26.072,
+      "end": 26.343
+    },
+    {
+      "beatId": "sub_07",
+      "word": "tribunal",
+      "norm": "tribunal",
+      "start": 26.343,
+      "end": 26.703
+    },
+    {
+      "beatId": "sub_07",
+      "word": "record",
+      "norm": "record",
+      "start": 26.703,
+      "end": 27.1
+    },
+    {
+      "beatId": "sub_08",
+      "word": "Prints",
+      "norm": "prints",
+      "start": 27.8,
+      "end": 28.171
+    },
+    {
+      "beatId": "sub_08",
+      "word": "on",
+      "norm": "on",
+      "start": 28.171,
+      "end": 28.295
+    },
+    {
+      "beatId": "sub_08",
+      "word": "Switch",
+      "norm": "switch",
+      "start": 28.295,
+      "end": 28.666
+    },
+    {
+      "beatId": "sub_08",
+      "word": "7's",
+      "norm": "7s",
+      "start": 28.666,
+      "end": 28.79
+    },
+    {
+      "beatId": "sub_08",
+      "word": "master",
+      "norm": "master",
+      "start": 28.79,
+      "end": 29.162
+    },
+    {
+      "beatId": "sub_08",
+      "word": "key",
+      "norm": "key",
+      "start": 29.162,
+      "end": 29.347
+    },
+    {
+      "beatId": "sub_08",
+      "word": "match",
+      "norm": "match",
+      "start": 29.347,
+      "end": 29.657
+    },
+    {
+      "beatId": "sub_08",
+      "word": "Arthur",
+      "norm": "arthur",
+      "start": 29.657,
+      "end": 30.028
+    },
+    {
+      "beatId": "sub_08",
+      "word": "Vance",
+      "norm": "vance",
+      "start": 30.028,
+      "end": 30.511
+    },
+    {
+      "beatId": "sub_08",
+      "word": "Verdict",
+      "norm": "verdict",
+      "start": 30.511,
+      "end": 31.055
+    },
+    {
+      "beatId": "sub_08",
+      "word": "Guilty",
+      "norm": "guilty",
+      "start": 31.055,
+      "end": 31.6
+    },
+    {
+      "beatId": "sub_09",
+      "word": "The",
+      "norm": "the",
+      "start": 32.3,
+      "end": 32.434
+    },
+    {
+      "beatId": "sub_09",
+      "word": "bullion",
+      "norm": "bullion",
+      "start": 32.434,
+      "end": 32.748
+    },
+    {
+      "beatId": "sub_09",
+      "word": "was",
+      "norm": "was",
+      "start": 32.748,
+      "end": 32.882
+    },
+    {
+      "beatId": "sub_09",
+      "word": "recovered",
+      "norm": "recovered",
+      "start": 32.882,
+      "end": 33.285
+    },
+    {
+      "beatId": "sub_09",
+      "word": "at",
+      "norm": "at",
+      "start": 33.285,
+      "end": 33.375
+    },
+    {
+      "beatId": "sub_09",
+      "word": "Siding",
+      "norm": "siding",
+      "start": 33.375,
+      "end": 33.643
+    },
+    {
+      "beatId": "sub_09",
+      "word": "407",
+      "norm": "407",
+      "start": 33.643,
+      "end": 33.903
+    },
+    {
+      "beatId": "sub_09",
+      "word": "Case",
+      "norm": "case",
+      "start": 33.903,
+      "end": 34.082
+    },
+    {
+      "beatId": "sub_09",
+      "word": "#407",
+      "norm": "407",
+      "start": 34.082,
+      "end": 34.216
+    },
+    {
+      "beatId": "sub_09",
+      "word": "is",
+      "norm": "is",
+      "start": 34.216,
+      "end": 34.306
+    },
+    {
+      "beatId": "sub_09",
+      "word": "closed",
+      "norm": "closed",
+      "start": 34.306,
+      "end": 34.7
+    }
+  ]
+}

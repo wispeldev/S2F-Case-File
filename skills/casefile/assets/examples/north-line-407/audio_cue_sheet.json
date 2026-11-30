@@ -1,0 +1,1511 @@
+{
+  "version": 1,
+  "caseId": "north-line-407",
+  "duration": 36.2,
+  "sampleRate": 48000,
+  "narrationMode": "silent",
+  "roomTone": "lamp_hum",
+  "musicProfile": "noir-investigation",
+  "externalMusic": null,
+  "tensionCurve": [
+    {
+      "t": 0,
+      "value": 0.18
+    },
+    {
+      "t": 3.2,
+      "value": 0.34
+    },
+    {
+      "t": 7.4,
+      "value": 0.5
+    },
+    {
+      "t": 11.8,
+      "value": 0.64
+    },
+    {
+      "t": 16.4,
+      "value": 0.78
+    },
+    {
+      "t": 20.8,
+      "value": 0.86
+    },
+    {
+      "t": 24.6,
+      "value": 0.76
+    },
+    {
+      "t": 32,
+      "value": 0.48
+    }
+  ],
+  "musicCues": [
+    {
+      "t": 28.15,
+      "type": "riser",
+      "value": 0.88,
+      "duration": 1.5
+    },
+    {
+      "t": 29.68,
+      "type": "silence_drop",
+      "value": 0,
+      "duration": 0.26
+    },
+    {
+      "t": 29.95,
+      "type": "reveal_hit",
+      "value": 0.95,
+      "duration": 1.45
+    }
+  ],
+  "musicProfileCues": [
+    {
+      "t": 20.8,
+      "profile": "thriller-urgent",
+      "duration": 2,
+      "value": 0.86
+    },
+    {
+      "t": 30.25,
+      "profile": "somber-tragic",
+      "duration": 2.2,
+      "value": 0.82
+    }
+  ],
+  "foley": [
+    {
+      "t": 0.25,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 3273342846,
+      "evidenceId": null
+    },
+    {
+      "t": 0.305,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 1867616529,
+      "evidenceId": null
+    },
+    {
+      "t": 0.36,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 1195314126,
+      "evidenceId": null
+    },
+    {
+      "t": 0.415,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 2084120745,
+      "evidenceId": null
+    },
+    {
+      "t": 0.47,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 4260489958,
+      "evidenceId": null
+    },
+    {
+      "t": 0.525,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 728144685,
+      "evidenceId": null
+    },
+    {
+      "t": 0.58,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 247206326,
+      "evidenceId": null
+    },
+    {
+      "t": 0.635,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 1892934725,
+      "evidenceId": null
+    },
+    {
+      "t": 0.69,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 563788990,
+      "evidenceId": null
+    },
+    {
+      "t": 0.745,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 2546723289,
+      "evidenceId": null
+    },
+    {
+      "t": 0.8,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 2335491451,
+      "evidenceId": null
+    },
+    {
+      "t": 0.855,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 1194488577,
+      "evidenceId": null
+    },
+    {
+      "t": 0.91,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 1618284957,
+      "evidenceId": null
+    },
+    {
+      "t": 0.965,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 3439350285,
+      "evidenceId": null
+    },
+    {
+      "t": 3.39,
+      "kind": "folder_heavy_drop",
+      "pan": -0.3778,
+      "distance": 19.4,
+      "gain": 0.88,
+      "seed": 3091424879,
+      "evidenceId": "ev_folder"
+    },
+    {
+      "t": 3.4081,
+      "kind": "pin_tack",
+      "pan": -0.3778,
+      "distance": 19.4,
+      "gain": 0.9,
+      "seed": 4099517740,
+      "evidenceId": "ev_folder"
+    },
+    {
+      "t": 3.85,
+      "kind": "tape_rip",
+      "pan": -0.3778,
+      "distance": 19.4,
+      "gain": 0.76,
+      "seed": 1233020697,
+      "evidenceId": "ev_tape_label"
+    },
+    {
+      "t": 4.15,
+      "kind": "folder_open",
+      "pan": -0.3778,
+      "distance": 19.4,
+      "gain": 0.84,
+      "seed": 3792688793,
+      "evidenceId": "ev_folder"
+    },
+    {
+      "t": 4.485,
+      "kind": "paper_slap",
+      "pan": -0.1666,
+      "distance": 19.4,
+      "gain": 0.74,
+      "seed": 1390431987,
+      "evidenceId": "ev_crime_scene"
+    },
+    {
+      "t": 4.51,
+      "kind": "tape_rip",
+      "pan": -0.1666,
+      "distance": 19.4,
+      "gain": 0.78,
+      "seed": 389746519,
+      "evidenceId": "ev_crime_scene"
+    },
+    {
+      "t": 5,
+      "kind": "newsprint_tear",
+      "pan": -0.4184,
+      "distance": 19.4,
+      "gain": 0.76,
+      "seed": 2560628882,
+      "evidenceId": "ev_clipping_early"
+    },
+    {
+      "t": 5.0507,
+      "kind": "pin_tack",
+      "pan": -0.4184,
+      "distance": 19.4,
+      "gain": 0.9,
+      "seed": 3936247854,
+      "evidenceId": "ev_clipping_early"
+    },
+    {
+      "t": 5.58,
+      "kind": "evidence_bag",
+      "pan": -0.1747,
+      "distance": 19.4,
+      "gain": 0.82,
+      "seed": 1743672130,
+      "evidenceId": "ev_key_bag"
+    },
+    {
+      "t": 5.6551,
+      "kind": "pin_bounce",
+      "pan": -0.1747,
+      "distance": 19.4,
+      "gain": 0.9,
+      "seed": 3648676551,
+      "evidenceId": "ev_key_bag"
+    },
+    {
+      "t": 5.95,
+      "kind": "pin_tack",
+      "pan": -0.3778,
+      "distance": 19.4,
+      "gain": 0.72,
+      "seed": 1671251620,
+      "evidenceId": "ev_folder"
+    },
+    {
+      "t": 6.06,
+      "kind": "string_wrap",
+      "pan": -0.3778,
+      "distance": 19.4,
+      "gain": 0.66,
+      "seed": 2560442312,
+      "evidenceId": "ev_folder"
+    },
+    {
+      "t": 6.07,
+      "kind": "paper_thin_slide",
+      "pan": -0.0585,
+      "distance": 19.4,
+      "gain": 0.68,
+      "seed": 4281265764,
+      "evidenceId": "ev_fuel_receipt"
+    },
+    {
+      "t": 6.13,
+      "kind": "paperclip_slide",
+      "pan": -0.0585,
+      "distance": 19.4,
+      "gain": 0.74,
+      "seed": 593294691,
+      "evidenceId": "ev_fuel_receipt"
+    },
+    {
+      "t": 6.18,
+      "kind": "twine_pull",
+      "pan": -0.2763,
+      "distance": 19.4,
+      "gain": 0.76,
+      "seed": 3445409030,
+      "evidenceId": "ev_folder",
+      "duration": 0.52,
+      "fromX": -4.65,
+      "toX": -2.15
+    },
+    {
+      "t": 6.7507,
+      "kind": "pin_tack",
+      "pan": -0.1747,
+      "distance": 19.4,
+      "gain": 0.86,
+      "seed": 3415340804,
+      "evidenceId": "ev_key_bag"
+    },
+    {
+      "t": 6.7657,
+      "kind": "string_twang",
+      "pan": -0.1747,
+      "distance": 19.4,
+      "gain": 0.86,
+      "seed": 3581273394,
+      "evidenceId": "ev_key_bag"
+    },
+    {
+      "t": 7.45,
+      "kind": "paper_thin_slide",
+      "pan": -0.2966,
+      "distance": 7.6,
+      "gain": 0.76,
+      "seed": 3807002949,
+      "evidenceId": "ev_customs_report"
+    },
+    {
+      "t": 7.53,
+      "kind": "stapler_click",
+      "pan": -0.2966,
+      "distance": 7.6,
+      "gain": 0.84,
+      "seed": 1166333644,
+      "evidenceId": "ev_customs_report"
+    },
+    {
+      "t": 7.9,
+      "kind": "highlighter",
+      "pan": -0.2966,
+      "distance": 7.6,
+      "gain": 0.74,
+      "seed": 1494434996,
+      "evidenceId": "ev_customs_report",
+      "duration": 1.1
+    },
+    {
+      "t": 8.75,
+      "kind": "highlighter",
+      "pan": -0.2966,
+      "distance": 7.6,
+      "gain": 0.74,
+      "seed": 2603630188,
+      "evidenceId": "ev_customs_report",
+      "duration": 1
+    },
+    {
+      "t": 9.35,
+      "kind": "pen_write",
+      "pan": -0.2966,
+      "distance": 7.6,
+      "gain": 0.7,
+      "seed": 4034923995,
+      "evidenceId": "ev_customs_report",
+      "duration": 0.75
+    },
+    {
+      "t": 9.7,
+      "kind": "pen_write",
+      "pan": -0.2966,
+      "distance": 7.6,
+      "gain": 0.7,
+      "seed": 2232368736,
+      "evidenceId": "ev_customs_report",
+      "duration": 0.9
+    },
+    {
+      "t": 10.45,
+      "kind": "pin_tack",
+      "pan": -0.2966,
+      "distance": 7.6,
+      "gain": 0.72,
+      "seed": 3131133488,
+      "evidenceId": "ev_customs_report"
+    },
+    {
+      "t": 10.58,
+      "kind": "string_wrap",
+      "pan": -0.2966,
+      "distance": 7.6,
+      "gain": 0.66,
+      "seed": 3737418193,
+      "evidenceId": "ev_customs_report"
+    },
+    {
+      "t": 10.72,
+      "kind": "string_stretch",
+      "pan": -0.2356,
+      "distance": 7.6,
+      "gain": 0.76,
+      "seed": 1936964952,
+      "evidenceId": "ev_customs_report",
+      "duration": 0.56,
+      "fromX": -3.65,
+      "toX": -2.15
+    },
+    {
+      "t": 11.3763,
+      "kind": "pin_bounce",
+      "pan": -0.1747,
+      "distance": 7.6,
+      "gain": 0.86,
+      "seed": 534040228,
+      "evidenceId": "ev_key_bag"
+    },
+    {
+      "t": 11.3913,
+      "kind": "string_twang",
+      "pan": -0.1747,
+      "distance": 7.6,
+      "gain": 0.86,
+      "seed": 1319530516,
+      "evidenceId": "ev_key_bag"
+    },
+    {
+      "t": 11.935,
+      "kind": "paper_slap",
+      "pan": 0.0366,
+      "distance": 4.197,
+      "gain": 0.74,
+      "seed": 3639676289,
+      "evidenceId": "ev_mystery_center"
+    },
+    {
+      "t": 11.9968,
+      "kind": "pin_bounce",
+      "pan": 0.0366,
+      "distance": 4.197,
+      "gain": 0.9,
+      "seed": 1062220058,
+      "evidenceId": "ev_mystery_center"
+    },
+    {
+      "t": 12.15,
+      "kind": "pin_tack",
+      "pan": -0.1747,
+      "distance": 4.197,
+      "gain": 0.72,
+      "seed": 2041635042,
+      "evidenceId": "ev_key_bag"
+    },
+    {
+      "t": 12.26,
+      "kind": "string_wrap",
+      "pan": -0.1747,
+      "distance": 4.197,
+      "gain": 0.66,
+      "seed": 1834256685,
+      "evidenceId": "ev_key_bag"
+    },
+    {
+      "t": 12.3,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 1508554931,
+      "evidenceId": null
+    },
+    {
+      "t": 12.355,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 372774937,
+      "evidenceId": null
+    },
+    {
+      "t": 12.38,
+      "kind": "string_stretch",
+      "pan": -0.0691,
+      "distance": 4.197,
+      "gain": 0.76,
+      "seed": 66225317,
+      "evidenceId": "ev_key_bag",
+      "duration": 0.48,
+      "fromX": -2.15,
+      "toX": 0.45
+    },
+    {
+      "t": 12.41,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 3569505875,
+      "evidenceId": null
+    },
+    {
+      "t": 12.444,
+      "kind": "camera_whoosh",
+      "pan": 0.2234,
+      "distance": 4,
+      "gain": 0.74,
+      "seed": 1191041392,
+      "evidenceId": "ev_suspect_vance"
+    },
+    {
+      "t": 12.465,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 2694656455,
+      "evidenceId": null
+    },
+    {
+      "t": 12.485,
+      "kind": "paper_slap",
+      "pan": 0.2234,
+      "distance": 4.197,
+      "gain": 0.74,
+      "seed": 1379073544,
+      "evidenceId": "ev_suspect_vance"
+    },
+    {
+      "t": 12.52,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 3108148867,
+      "evidenceId": null
+    },
+    {
+      "t": 12.5502,
+      "kind": "pin_bounce",
+      "pan": 0.2234,
+      "distance": 4.197,
+      "gain": 0.9,
+      "seed": 3000052226,
+      "evidenceId": "ev_suspect_vance"
+    },
+    {
+      "t": 12.575,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 1972368873,
+      "evidenceId": null
+    },
+    {
+      "t": 12.63,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 537155147,
+      "evidenceId": null
+    },
+    {
+      "t": 12.685,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 3806403299,
+      "evidenceId": null
+    },
+    {
+      "t": 12.74,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 3851189539,
+      "evidenceId": null
+    },
+    {
+      "t": 12.795,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 3621716225,
+      "evidenceId": null
+    },
+    {
+      "t": 12.85,
+      "kind": "pin_tack",
+      "pan": 0.0366,
+      "distance": 4.197,
+      "gain": 0.72,
+      "seed": 789173442,
+      "evidenceId": "ev_mystery_center"
+    },
+    {
+      "t": 12.85,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 3741325747,
+      "evidenceId": null
+    },
+    {
+      "t": 12.905,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 3244927760,
+      "evidenceId": null
+    },
+    {
+      "t": 12.9563,
+      "kind": "pin_bounce",
+      "pan": 0.0366,
+      "distance": 4.197,
+      "gain": 0.86,
+      "seed": 1707409294,
+      "evidenceId": "ev_mystery_center"
+    },
+    {
+      "t": 12.96,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 1312210019,
+      "evidenceId": null
+    },
+    {
+      "t": 12.97,
+      "kind": "string_wrap",
+      "pan": 0.0366,
+      "distance": 4.197,
+      "gain": 0.66,
+      "seed": 1503330382,
+      "evidenceId": "ev_mystery_center"
+    },
+    {
+      "t": 12.9713,
+      "kind": "rubber_snap",
+      "pan": 0.0366,
+      "distance": 4.197,
+      "gain": 0.86,
+      "seed": 105663500,
+      "evidenceId": "ev_mystery_center"
+    },
+    {
+      "t": 13.015,
+      "kind": "typewriter_key",
+      "pan": 0,
+      "distance": 5,
+      "gain": 0.34,
+      "seed": 2070033017,
+      "evidenceId": null
+    },
+    {
+      "t": 13.085,
+      "kind": "paper_slap",
+      "pan": 0.2072,
+      "distance": 4.197,
+      "gain": 0.74,
+      "seed": 2539066258,
+      "evidenceId": "ev_suspect_rostova"
+    },
+    {
+      "t": 13.1,
+      "kind": "string_stretch",
+      "pan": 0.13,
+      "distance": 4.197,
+      "gain": 0.76,
+      "seed": 921647669,
+      "evidenceId": "ev_mystery_center",
+      "duration": 0.55,
+      "fromX": 0.45,
+      "toX": 2.75
+    },
+    {
+      "t": 13.103,
+      "kind": "pin_tack",
+      "pan": 0.2072,
+      "distance": 4.197,
+      "gain": 0.9,
+      "seed": 4276878205,
+      "evidenceId": "ev_suspect_rostova"
+    },
+    {
+      "t": 13.55,
+      "kind": "pin_tack",
+      "pan": 0.0366,
+      "distance": 4.197,
+      "gain": 0.72,
+      "seed": 3797619204,
+      "evidenceId": "ev_mystery_center"
+    },
+    {
+      "t": 13.66,
+      "kind": "string_wrap",
+      "pan": 0.0366,
+      "distance": 4.197,
+      "gain": 0.66,
+      "seed": 175180949,
+      "evidenceId": "ev_mystery_center"
+    },
+    {
+      "t": 13.685,
+      "kind": "paper_slap",
+      "pan": 0.4509,
+      "distance": 4.197,
+      "gain": 0.74,
+      "seed": 3063064136,
+      "evidenceId": "ev_witness_still"
+    },
+    {
+      "t": 13.703,
+      "kind": "pin_tack",
+      "pan": 0.4509,
+      "distance": 4.197,
+      "gain": 0.9,
+      "seed": 1023517079,
+      "evidenceId": "ev_witness_still"
+    },
+    {
+      "t": 13.7463,
+      "kind": "pin_bounce",
+      "pan": 0.2234,
+      "distance": 4.197,
+      "gain": 0.86,
+      "seed": 2928116762,
+      "evidenceId": "ev_suspect_vance"
+    },
+    {
+      "t": 13.7613,
+      "kind": "string_twang",
+      "pan": 0.2234,
+      "distance": 4.197,
+      "gain": 0.86,
+      "seed": 2110432962,
+      "evidenceId": "ev_suspect_vance"
+    },
+    {
+      "t": 13.78,
+      "kind": "string_stretch",
+      "pan": 0.1219,
+      "distance": 4.197,
+      "gain": 0.76,
+      "seed": 2407612639,
+      "evidenceId": "ev_mystery_center",
+      "duration": 0.48,
+      "fromX": 0.45,
+      "toX": 2.55
+    },
+    {
+      "t": 14.15,
+      "kind": "postit_peel",
+      "pan": 0.0691,
+      "distance": 4.197,
+      "gain": 0.72,
+      "seed": 1978987506,
+      "evidenceId": "ev_note_yellow"
+    },
+    {
+      "t": 14.1989,
+      "kind": "pin_tack",
+      "pan": 0.0691,
+      "distance": 4.197,
+      "gain": 0.9,
+      "seed": 3373776286,
+      "evidenceId": "ev_note_yellow"
+    },
+    {
+      "t": 14.3107,
+      "kind": "pin_tack",
+      "pan": 0.2072,
+      "distance": 4.197,
+      "gain": 0.86,
+      "seed": 332000067,
+      "evidenceId": "ev_suspect_rostova"
+    },
+    {
+      "t": 14.3257,
+      "kind": "rubber_snap",
+      "pan": 0.2072,
+      "distance": 4.197,
+      "gain": 0.86,
+      "seed": 3194393885,
+      "evidenceId": "ev_suspect_rostova"
+    },
+    {
+      "t": 14.35,
+      "kind": "pin_tack",
+      "pan": 0.2234,
+      "distance": 4.197,
+      "gain": 0.72,
+      "seed": 1266687787,
+      "evidenceId": "ev_suspect_vance"
+    },
+    {
+      "t": 14.47,
+      "kind": "string_wrap",
+      "pan": 0.2234,
+      "distance": 4.197,
+      "gain": 0.66,
+      "seed": 2968420807,
+      "evidenceId": "ev_suspect_vance"
+    },
+    {
+      "t": 14.55,
+      "kind": "postit_peel",
+      "pan": 0.3209,
+      "distance": 4.197,
+      "gain": 0.72,
+      "seed": 1816418698,
+      "evidenceId": "ev_note_pink"
+    },
+    {
+      "t": 14.5989,
+      "kind": "pin_tack",
+      "pan": 0.3209,
+      "distance": 4.197,
+      "gain": 0.9,
+      "seed": 3859267950,
+      "evidenceId": "ev_note_pink"
+    },
+    {
+      "t": 14.6,
+      "kind": "string_stretch",
+      "pan": 0.3372,
+      "distance": 4.197,
+      "gain": 0.76,
+      "seed": 3544651399,
+      "evidenceId": "ev_suspect_vance",
+      "duration": 0.56,
+      "fromX": 2.75,
+      "toX": 5.55
+    },
+    {
+      "t": 14.95,
+      "kind": "postit_peel",
+      "pan": 0.0528,
+      "distance": 4.197,
+      "gain": 0.72,
+      "seed": 3648802222,
+      "evidenceId": "ev_note_blue"
+    },
+    {
+      "t": 14.9989,
+      "kind": "pin_tack",
+      "pan": 0.0528,
+      "distance": 4.197,
+      "gain": 0.9,
+      "seed": 3628946450,
+      "evidenceId": "ev_note_blue"
+    },
+    {
+      "t": 15.2107,
+      "kind": "pin_tack",
+      "pan": 0.4509,
+      "distance": 4.197,
+      "gain": 0.86,
+      "seed": 3040396745,
+      "evidenceId": "ev_witness_still"
+    },
+    {
+      "t": 15.2257,
+      "kind": "string_twang",
+      "pan": 0.4509,
+      "distance": 4.197,
+      "gain": 0.86,
+      "seed": 3790072407,
+      "evidenceId": "ev_witness_still"
+    },
+    {
+      "t": 16.35,
+      "kind": "newsprint_tear",
+      "pan": 0.4428,
+      "distance": 4.197,
+      "gain": 0.76,
+      "seed": 2519824300,
+      "evidenceId": "ev_ledger_clipping"
+    },
+    {
+      "t": 16.4007,
+      "kind": "pin_tack",
+      "pan": 0.4428,
+      "distance": 8.771,
+      "gain": 0.9,
+      "seed": 1855851935,
+      "evidenceId": "ev_ledger_clipping"
+    },
+    {
+      "t": 16.5,
+      "kind": "pin_tack",
+      "pan": 0.2072,
+      "distance": 8.771,
+      "gain": 0.72,
+      "seed": 3921761153,
+      "evidenceId": "ev_suspect_rostova"
+    },
+    {
+      "t": 16.68,
+      "kind": "string_wrap",
+      "pan": 0.2072,
+      "distance": 8.771,
+      "gain": 0.66,
+      "seed": 2860048431,
+      "evidenceId": "ev_suspect_rostova"
+    },
+    {
+      "t": 16.88,
+      "kind": "string_stretch",
+      "pan": 0.325,
+      "distance": 8.771,
+      "gain": 0.76,
+      "seed": 611695690,
+      "evidenceId": "ev_suspect_rostova",
+      "duration": 1.15,
+      "fromX": 2.55,
+      "toX": 5.45
+    },
+    {
+      "t": 16.985,
+      "kind": "paper_slap",
+      "pan": 0.4997,
+      "distance": 8.771,
+      "gain": 0.74,
+      "seed": 1185000731,
+      "evidenceId": "ev_dark_polaroid"
+    },
+    {
+      "t": 17.003,
+      "kind": "pin_tack",
+      "pan": 0.4997,
+      "distance": 8.771,
+      "gain": 0.9,
+      "seed": 3056185599,
+      "evidenceId": "ev_dark_polaroid"
+    },
+    {
+      "t": 17.25,
+      "kind": "paper_thin_slide",
+      "pan": 0.2722,
+      "distance": 8.771,
+      "gain": 0.76,
+      "seed": 1652168259,
+      "evidenceId": "ev_witness_memo"
+    },
+    {
+      "t": 17.45,
+      "kind": "grease_pencil",
+      "pan": 0.4428,
+      "distance": 8.771,
+      "gain": 0.78,
+      "seed": 1868596020,
+      "evidenceId": "ev_ledger_clipping",
+      "duration": 1.25
+    },
+    {
+      "t": 17.4801,
+      "kind": "pin_tack",
+      "pan": 0.2722,
+      "distance": 8.771,
+      "gain": 0.9,
+      "seed": 3143771067,
+      "evidenceId": "ev_witness_memo"
+    },
+    {
+      "t": 17.95,
+      "kind": "grease_pencil",
+      "pan": 0.4997,
+      "distance": 8.771,
+      "gain": 0.78,
+      "seed": 3954338492,
+      "evidenceId": "ev_dark_polaroid",
+      "duration": 1.1
+    },
+    {
+      "t": 18.1263,
+      "kind": "pin_bounce",
+      "pan": 0.4428,
+      "distance": 8.771,
+      "gain": 0.86,
+      "seed": 1157855880,
+      "evidenceId": "ev_ledger_clipping"
+    },
+    {
+      "t": 18.1413,
+      "kind": "string_twang",
+      "pan": 0.4428,
+      "distance": 8.771,
+      "gain": 0.86,
+      "seed": 2146558016,
+      "evidenceId": "ev_ledger_clipping"
+    },
+    {
+      "t": 18.3,
+      "kind": "black_marker",
+      "pan": 0.2722,
+      "distance": 8.771,
+      "gain": 0.78,
+      "seed": 4272308744,
+      "evidenceId": "ev_witness_memo",
+      "duration": 0.9
+    },
+    {
+      "t": 18.45,
+      "kind": "pin_tack",
+      "pan": 0.4428,
+      "distance": 8.771,
+      "gain": 0.72,
+      "seed": 519740427,
+      "evidenceId": "ev_ledger_clipping"
+    },
+    {
+      "t": 18.56,
+      "kind": "string_wrap",
+      "pan": 0.4428,
+      "distance": 8.771,
+      "gain": 0.66,
+      "seed": 198065966,
+      "evidenceId": "ev_ledger_clipping"
+    },
+    {
+      "t": 18.68,
+      "kind": "string_stretch",
+      "pan": 0.3575,
+      "distance": 8.771,
+      "gain": 0.76,
+      "seed": 3563549516,
+      "evidenceId": "ev_ledger_clipping",
+      "duration": 0.52,
+      "fromX": 5.45,
+      "toX": 3.35
+    },
+    {
+      "t": 19.2507,
+      "kind": "pin_tack",
+      "pan": 0.2722,
+      "distance": 8.771,
+      "gain": 0.86,
+      "seed": 894695289,
+      "evidenceId": "ev_witness_memo"
+    },
+    {
+      "t": 19.2657,
+      "kind": "string_twang",
+      "pan": 0.2722,
+      "distance": 8.771,
+      "gain": 0.86,
+      "seed": 3496950999,
+      "evidenceId": "ev_witness_memo"
+    },
+    {
+      "t": 20.985,
+      "kind": "paper_slap",
+      "pan": -0.0122,
+      "distance": 6.111,
+      "gain": 0.74,
+      "seed": 1236184805,
+      "evidenceId": "ev_freight_map"
+    },
+    {
+      "t": 21.0478,
+      "kind": "pin_bounce",
+      "pan": -0.0122,
+      "distance": 6.111,
+      "gain": 0.9,
+      "seed": 1834174539,
+      "evidenceId": "ev_freight_map"
+    },
+    {
+      "t": 21.55,
+      "kind": "postit_peel",
+      "pan": -0.1259,
+      "distance": 6.111,
+      "gain": 0.72,
+      "seed": 2086063721,
+      "evidenceId": "ev_note_green"
+    },
+    {
+      "t": 21.5989,
+      "kind": "pin_tack",
+      "pan": -0.1259,
+      "distance": 6.111,
+      "gain": 0.9,
+      "seed": 3794884387,
+      "evidenceId": "ev_note_green"
+    },
+    {
+      "t": 21.65,
+      "kind": "highlighter",
+      "pan": -0.0122,
+      "distance": 6.111,
+      "gain": 0.75,
+      "seed": 1377998075,
+      "evidenceId": "ev_freight_map",
+      "duration": 1.5
+    },
+    {
+      "t": 22.1,
+      "kind": "pin_tack",
+      "pan": -0.0122,
+      "distance": 6.111,
+      "gain": 0.72,
+      "seed": 529782574,
+      "evidenceId": "ev_freight_map"
+    },
+    {
+      "t": 22.23,
+      "kind": "string_wrap",
+      "pan": -0.0122,
+      "distance": 6.111,
+      "gain": 0.66,
+      "seed": 3449421545,
+      "evidenceId": "ev_freight_map"
+    },
+    {
+      "t": 22.37,
+      "kind": "string_stretch",
+      "pan": -0.2153,
+      "distance": 6.111,
+      "gain": 0.76,
+      "seed": 2315891699,
+      "evidenceId": "ev_freight_map",
+      "duration": 0.58,
+      "fromX": -0.15,
+      "toX": -5.15
+    },
+    {
+      "t": 23.0007,
+      "kind": "pin_tack",
+      "pan": -0.4184,
+      "distance": 6.111,
+      "gain": 0.86,
+      "seed": 2770124541,
+      "evidenceId": "ev_clipping_early"
+    },
+    {
+      "t": 23.0157,
+      "kind": "string_twang",
+      "pan": -0.4184,
+      "distance": 6.111,
+      "gain": 0.86,
+      "seed": 1805239289,
+      "evidenceId": "ev_clipping_early"
+    },
+    {
+      "t": 25,
+      "kind": "board_flip",
+      "pan": 0,
+      "distance": 11.062,
+      "gain": 0.92,
+      "seed": 1280659337,
+      "evidenceId": null,
+      "duration": 1.8
+    },
+    {
+      "t": 27.385,
+      "kind": "paper_slap",
+      "pan": -0.2397,
+      "distance": 11.062,
+      "gain": 0.74,
+      "seed": 3904765981,
+      "evidenceId": "ev_back_vance"
+    },
+    {
+      "t": 27.44,
+      "kind": "lens_snap",
+      "pan": 0.0041,
+      "distance": 3.5,
+      "gain": 0.66,
+      "seed": 1363898175,
+      "evidenceId": "ev_verdict_dossier"
+    },
+    {
+      "t": 27.4502,
+      "kind": "pin_bounce",
+      "pan": -0.2397,
+      "distance": 11.8,
+      "gain": 0.9,
+      "seed": 2217501859,
+      "evidenceId": "ev_back_vance"
+    },
+    {
+      "t": 27.73,
+      "kind": "evidence_bag",
+      "pan": 0.2478,
+      "distance": 11.8,
+      "gain": 0.82,
+      "seed": 418047060,
+      "evidenceId": "ev_back_custody"
+    },
+    {
+      "t": 27.8051,
+      "kind": "pin_bounce",
+      "pan": 0.2478,
+      "distance": 11.8,
+      "gain": 0.9,
+      "seed": 1926483559,
+      "evidenceId": "ev_back_custody"
+    },
+    {
+      "t": 27.95,
+      "kind": "tape_rip",
+      "pan": 0.0041,
+      "distance": 11.8,
+      "gain": 0.76,
+      "seed": 2833466073,
+      "evidenceId": "ev_back_tape"
+    },
+    {
+      "t": 28.135,
+      "kind": "paper_slap",
+      "pan": 0.0041,
+      "distance": 11.8,
+      "gain": 0.74,
+      "seed": 1139744453,
+      "evidenceId": "ev_verdict_dossier"
+    },
+    {
+      "t": 28.1504,
+      "kind": "pin_tack",
+      "pan": 0.0041,
+      "distance": 11.8,
+      "gain": 0.9,
+      "seed": 3903717734,
+      "evidenceId": "ev_verdict_dossier"
+    },
+    {
+      "t": 28.285,
+      "kind": "paper_slap",
+      "pan": 0.2397,
+      "distance": 11.8,
+      "gain": 0.74,
+      "seed": 3176785,
+      "evidenceId": "ev_back_contradiction"
+    },
+    {
+      "t": 28.3019,
+      "kind": "pin_tack",
+      "pan": 0.2397,
+      "distance": 11.8,
+      "gain": 0.9,
+      "seed": 633379327,
+      "evidenceId": "ev_back_contradiction"
+    },
+    {
+      "t": 28.4,
+      "kind": "pin_tack",
+      "pan": -0.2397,
+      "distance": 11.8,
+      "gain": 0.72,
+      "seed": 1841439750,
+      "evidenceId": "ev_back_vance"
+    },
+    {
+      "t": 28.45,
+      "kind": "postit_peel",
+      "pan": -0.2234,
+      "distance": 11.8,
+      "gain": 0.72,
+      "seed": 1008035993,
+      "evidenceId": "ev_back_note"
+    },
+    {
+      "t": 28.4989,
+      "kind": "pin_tack",
+      "pan": -0.2234,
+      "distance": 11.8,
+      "gain": 0.9,
+      "seed": 2554389269,
+      "evidenceId": "ev_back_note"
+    },
+    {
+      "t": 28.52,
+      "kind": "string_wrap",
+      "pan": -0.2397,
+      "distance": 11.8,
+      "gain": 0.66,
+      "seed": 1604798058,
+      "evidenceId": "ev_back_vance"
+    },
+    {
+      "t": 28.6,
+      "kind": "pin_tack",
+      "pan": 0.2478,
+      "distance": 11.8,
+      "gain": 0.72,
+      "seed": 516430402,
+      "evidenceId": "ev_back_custody"
+    },
+    {
+      "t": 28.65,
+      "kind": "string_stretch",
+      "pan": -0.1178,
+      "distance": 11.8,
+      "gain": 0.76,
+      "seed": 2941638157,
+      "evidenceId": "ev_back_vance",
+      "duration": 0.54,
+      "fromX": -2.95,
+      "toX": 0.05
+    },
+    {
+      "t": 28.72,
+      "kind": "string_wrap",
+      "pan": 0.2478,
+      "distance": 11.8,
+      "gain": 0.66,
+      "seed": 1645214938,
+      "evidenceId": "ev_back_custody"
+    },
+    {
+      "t": 28.86,
+      "kind": "chain_rattle",
+      "pan": 0.1259,
+      "distance": 11.8,
+      "gain": 0.76,
+      "seed": 4132992997,
+      "evidenceId": "ev_back_custody",
+      "duration": 0.58,
+      "fromX": 3.05,
+      "toX": 0.05
+    },
+    {
+      "t": 29.2863,
+      "kind": "pin_bounce",
+      "pan": 0.0041,
+      "distance": 11.8,
+      "gain": 0.86,
+      "seed": 1494336246,
+      "evidenceId": "ev_verdict_dossier"
+    },
+    {
+      "t": 29.3013,
+      "kind": "string_twang",
+      "pan": 0.0041,
+      "distance": 11.8,
+      "gain": 0.86,
+      "seed": 2754232293,
+      "evidenceId": "ev_verdict_dossier"
+    },
+    {
+      "t": 29.4907,
+      "kind": "pin_tack",
+      "pan": 0.0041,
+      "distance": 11.8,
+      "gain": 0.86,
+      "seed": 398762193,
+      "evidenceId": "ev_verdict_dossier"
+    },
+    {
+      "t": 29.5057,
+      "kind": "string_twang",
+      "pan": 0.0041,
+      "distance": 11.8,
+      "gain": 0.86,
+      "seed": 3461297236,
+      "evidenceId": "ev_verdict_dossier"
+    },
+    {
+      "t": 29.97,
+      "kind": "stamp_thump",
+      "pan": 0.0041,
+      "distance": 11.8,
+      "gain": 0.95,
+      "seed": 992054662,
+      "evidenceId": "ev_verdict_dossier"
+    },
+    {
+      "t": 30.17,
+      "kind": "stamp_thump",
+      "pan": 0.0041,
+      "distance": 11.8,
+      "gain": 0.95,
+      "seed": 873476340,
+      "evidenceId": "ev_verdict_dossier"
+    }
+  ],
+  "archiveClips": [],
+  "subtitles": [
+    {
+      "id": "sub_01",
+      "start": 0.6,
+      "end": 3,
+      "text": "02:14 AM. A power failure blacks out North Depot along the Northern Rail Line.",
+      "speaker": null,
+      "pauseBefore": 0.2,
+      "pauseAfter": 0.2
+    },
+    {
+      "id": "sub_02",
+      "start": 3.6,
+      "end": 7,
+      "text": "Minutes after the grid drops, the night-freight courier disappears beside Switch 7.",
+      "speaker": null,
+      "pauseBefore": 0.2,
+      "pauseAfter": 0.2
+    },
+    {
+      "id": "sub_03",
+      "start": 7.7,
+      "end": 11.4,
+      "text": "Customs Form 407-B flags three bullion crates omitted from the inspector tally.",
+      "speaker": null,
+      "pauseBefore": 0.2,
+      "pauseAfter": 0.2
+    },
+    {
+      "id": "sub_04",
+      "start": 12.2,
+      "end": 16,
+      "text": "Inspector Arthur Vance and broker Elena Rostova cross depot CCTV at 02:17.",
+      "speaker": null,
+      "pauseBefore": 0.2,
+      "pauseAfter": 0.2
+    },
+    {
+      "id": "sub_05",
+      "start": 16.7,
+      "end": 20.3,
+      "text": "Hours before auditors arrive, the shipping ledger vanishes and the tower witness is redacted.",
+      "speaker": null,
+      "pauseBefore": 0.2,
+      "pauseAfter": 0.2
+    },
+    {
+      "id": "sub_06",
+      "start": 21.1,
+      "end": 24.2,
+      "text": "Yard telemetry proves Car 19 was secretly diverted onto Old Siding 407.",
+      "speaker": null,
+      "pauseBefore": 0.2,
+      "pauseAfter": 0.2
+    },
+    {
+      "id": "sub_07",
+      "start": 24.9,
+      "end": 27.1,
+      "text": "Behind the cover story lies the sealed tribunal record.",
+      "speaker": null,
+      "pauseBefore": 0.2,
+      "pauseAfter": 0.2
+    },
+    {
+      "id": "sub_08",
+      "start": 27.8,
+      "end": 31.6,
+      "text": "Prints on Switch 7's master key match Arthur Vance. Verdict: Guilty.",
+      "speaker": null,
+      "pauseBefore": 0.2,
+      "pauseAfter": 0.2
+    },
+    {
+      "id": "sub_09",
+      "start": 32.3,
+      "end": 34.7,
+      "text": "The bullion was recovered at Siding 407. Case #407 is closed.",
+      "speaker": null,
+      "pauseBefore": 0.2,
+      "pauseAfter": 0.2
+    }
+  ]
+}
