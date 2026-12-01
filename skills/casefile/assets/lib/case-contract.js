@@ -174,6 +174,7 @@ export const EVIDENCE_TYPES = Object.freeze([
   'contradiction_card',
   'folded_route_map',
   'multi_page_dossier',
+  'cutout_prop',
 ]);
 
 export const EVIDENCE_MASS_DEFAULTS = Object.freeze({
@@ -182,6 +183,7 @@ export const EVIDENCE_MASS_DEFAULTS = Object.freeze({
   evidence_bag: 1.4,
   audio_cassette: 1.15,
   polaroid: 0.9,
+  cutout_prop: 0.75,
   contradiction_card: 0.72,
   folded_route_map: 0.68,
   map_schematic: 0.65,

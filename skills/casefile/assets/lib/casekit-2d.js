@@ -8121,7 +8121,75 @@ export function printMultiPageDossier(opts = {}) {
 }
 
 /**
- * Convenience dispatcher that prints any of the 18 CaseFile v3.0 `EVIDENCE_TYPES`.
+ * Prints a transparent-alpha physical cutout prop (`cutout_prop`) extracted via `extract_cutout.py`
+ * (or renders a clean archival evidence-tag silhouette fallback when no PNG is supplied).
+ */
+export function printCutoutProp(opts = {}) {
+  const t0 = _now();
+  const m = mergeEvidenceOpts(opts);
+  const { W, H, ppu } = resolveCanvasDims(m, 2.0, 2.0, 260);
+  const baseCanvas = makeCanvas(W, H);
+  const ctx = getCtx(baseCanvas);
+  ctx.clearRect(0, 0, W, H);
+
+  const img = m.photo || m.image || null;
+  if (img && (img.width || img.naturalWidth)) {
+    const iw = img.naturalWidth || img.width;
+    const ih = img.naturalHeight || img.height;
+    const pad = Math.round(Math.min(W, H) * 0.04);
+    const scale = Math.min((W - pad * 2) / iw, (H - pad * 2) / ih);
+    const dw = Math.round(iw * scale);
+    const dh = Math.round(ih * scale);
+    const dx = Math.round((W - dw) * 0.5);
+    const dy = Math.round((H - dh) * 0.5);
+    ctx.drawImage(img, dx, dy, dw, dh);
+  } else {
+    // Minimal archival metal/cardboard evidence tag silhouette fallback
+    const pad = Math.round(Math.min(W, H) * 0.14);
+    const tw = W - pad * 2;
+    const th = H - pad * 2;
+    ctx.save();
+    ctx.fillStyle = '#c9b38c';
+    ctx.beginPath();
+    ctx.moveTo(pad + tw * 0.18, pad);
+    ctx.lineTo(pad + tw * 0.82, pad);
+    ctx.lineTo(pad + tw, pad + th * 0.22);
+    ctx.lineTo(pad + tw, pad + th);
+    ctx.lineTo(pad, pad + th);
+    ctx.lineTo(pad, pad + th * 0.22);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#705d3f';
+    ctx.lineWidth = Math.max(2, W * 0.012);
+    ctx.stroke();
+    ctx.fillStyle = '#241e16';
+    ctx.font = `700 ${Math.round(W * 0.08)}px "CaseTypewriter", monospace`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(m.label || m.title || 'EXHIBIT PROP').slice(0, 18), W * 0.5, H * 0.58);
+    ctx.restore();
+  }
+
+  const overlay = makeEmptyOverlay(W, H);
+  _emitPrint(t0, W, H, 'printCutoutProp');
+  return {
+    canvas: baseCanvas,
+    baseCanvas,
+    overlayCanvas: overlay.overlayCanvas,
+    width: W,
+    height: H,
+    pxPerUnit: ppu,
+    isTransparentCutout: true,
+    updateAnnotations: overlay.updateAnnotations,
+    updateHighlight: overlay.updateHighlight,
+    updateCircle: overlay.updateCircle,
+    updateStamp: overlay.updateStamp,
+    clearOverlay: overlay.clearOverlay,
+  };
+}
+
+/**
+ * Convenience dispatcher that prints any of the 19 CaseFile `EVIDENCE_TYPES`.
  * @param {object} ev
  * @param {object} [extraOpts]
  */
@@ -8164,6 +8232,8 @@ export function printEvidence(ev = {}, extraOpts = {}) {
       return printFoldedRouteMap(opts);
     case 'multi_page_dossier':
       return printDossierPage(ev, extraOpts.pageIndex ?? ev.pageIndex ?? 0, extraOpts);
+    case 'cutout_prop':
+      return printCutoutProp(opts);
     default:
       return printTypedDocument(opts);
   }

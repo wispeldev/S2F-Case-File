@@ -3229,6 +3229,26 @@ export function createEvidenceMesh(ev, printed, opts = {}) {
     const sheetGeo = createCurvedSheetGeometry(w, h, spec.thickness, deformFn, 12, 12);
 
     const usesClearcoat = isPolaroid || isIdCard || isCassette;
+    const isCutout = ev.type === 'cutout_prop' || Boolean(printed?.isTransparentCutout);
+    if (isCutout) {
+      const cutGeo = new THREE.PlaneGeometry(w, h);
+      const cutMat = new THREE.MeshStandardMaterial({
+        map: baseTex,
+        color: '#ffffff',
+        transparent: true,
+        alphaTest: 0.35,
+        roughness: 0.62,
+        metalness: 0.08,
+        side: THREE.DoubleSide,
+      });
+      disposableGeos.push(cutGeo);
+      disposableMats.push(cutMat);
+      cardMesh = new THREE.Mesh(cutGeo, cutMat);
+      cardMesh.position.z = 0.018;
+      cardMesh.castShadow = true;
+      cardMesh.receiveShadow = true;
+      contentGroup.add(cardMesh);
+    } else {
     const frontMat = usesClearcoat
       ? new THREE.MeshPhysicalMaterial({
           map: baseTex,
@@ -3269,6 +3289,7 @@ export function createEvidenceMesh(ev, printed, opts = {}) {
     cardMesh.castShadow = true;
     cardMesh.receiveShadow = true;
     contentGroup.add(cardMesh);
+    }
 
     if (printed?.overlayCanvas) {
       overlayTex = makeCanvasTexture(printed.overlayCanvas, { srgb: true, aniso });

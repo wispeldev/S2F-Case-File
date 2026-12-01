@@ -20,7 +20,7 @@ compatibility: >-
   deferred until after Gate 2 storyboard approval.
 metadata:
   author: CaseFile Contributors
-  version: "0.0.1"
+  version: "0.0.2"
 ---
 
 # CaseFile
@@ -99,7 +99,8 @@ Mix and match freely to fit the story — full visual & manifest specs live in t
 | Palette Domain | Available Choices | Reference |
 |---|---|---|
 | **3 Surfaces, 4 Presets & Multi-Board** | `fine-cork`, `dark-felt`, `slate-board`; `compact` (`12x8`), `standard` (`16x10`), `wide` (`24x12`), `mega-wall` (`34x14`) + **`boards[]` multi-board studio (2–6 independent framed boards + cross-board strings)** + `doubleSided` 180° flush-attached flip + `trackLamps` | [references/look.md](references/look.md) |
-| **18 Evidence Types** | 10 core (`manila_folder`, `typed_document`, `newspaper_clipping`, `polaroid`, `sticky_note`, `mystery_card`, `map_schematic`, `evidence_bag` + 6 3D props, `receipt`, `tape_strip`) + 8 v3 (`call_log`, `chat_printout`, `bank_statement`, `id_card`, `audio_cassette`, `contradiction_card`, `folded_route_map`, `multi_page_dossier` with `pageFlipAt`) | [references/evidence.md](references/evidence.md) |
+| **19 Evidence Types & Cutouts** | 10 core + 8 v3 (`call_log`, `chat_printout`, `bank_statement`, `id_card`, `audio_cassette`, `contradiction_card`, `folded_route_map`, `multi_page_dossier`) + **`cutout_prop`** (transparent chroma-keyed physical props via `scripts/extract_cutout.py`) | [references/evidence.md](references/evidence.md) |
+| **Multi-Output & Audition** | Video (`capture.py`), **Scrollytelling Web Dossier (`?mode=scroll`)**, **Batch Social Carousels/Posters (`scripts/render_posters.py`)**, and **Voice/Music Audition (`scripts/audition.py`)** | [references/formats.md](references/formats.md) |
 | **Layout, Entities & Lifecycle** | Semantic Auto-Layout (`zone`, `cluster`, `attachTo`, `relation`), `entities[]` registry, `spotlightEntity` isolation, `unpinAt`, `exitAt`, `replaceWith`, `cutAt`, `style: 'conflict'` | [references/evidence.md](references/evidence.md) |
 | **Fasteners, Cords & Tools** | 4 fasteners (`pushpin` 9 colors + `pinBounce`, `masking_tape`, `paperclip`, `staple`); 4 cords (`yarn`, `rubber_band`, `twine`, interlocking metallic `chain`); 5 tools (`highlighter`, waxy `grease_pencil`, `black_marker`, `pen`, `stamp`) | [references/evidence.md](references/evidence.md) |
 | **13 Camera Moves & Semantic Shots** | `establishing`, `dolly-in`, `string-track`, `chronological-pan`, `dutch-glide`, `snap-zoom`, `whip-pan`, `over-pin-orbit`, `orbit-inspect`, `board-flip-follow`, `pullback-reveal`, **`rack-focus`**, **`panoramic-sweep`** + `focus`/`compare`/`framing`/`portraitMode` | [references/cinematography.md](references/cinematography.md) |

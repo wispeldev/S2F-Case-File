@@ -684,6 +684,32 @@ def test_capture_help_and_codec_quality_presets():
     assert missing_ch_raised, 'Expected SystemExit for unknown chapter ID'
 
 
+def test_v002_cutout_posters_and_audition():
+    with tempfile.TemporaryDirectory(prefix='cf_v002_') as td:
+        tmp = Path(td)
+        # 1. Magenta chroma-key cutout extraction -> crisp transparent PNG
+        src_img = tmp / 'raw_prop.png'
+        out_cut = tmp / 'prop_cutout.png'
+        im = Image.new('RGB', (200, 200), (255, 0, 255))
+        draw = ImageDraw.Draw(im)
+        draw.rectangle([50, 40, 150, 160], fill=(185, 145, 70))
+        im.save(src_img)
+
+        run_cmd([sys.executable, str(SCRIPTS_DIR / 'extract_cutout.py'), str(src_img), '--key', 'magenta', '--out', str(out_cut)])
+        assert out_cut.is_file(), 'extract_cutout.py did not produce output PNG'
+        cut_im = Image.open(out_cut).convert('RGBA')
+        alpha = np.asarray(cut_im)[:, :, 3]
+        assert cut_im.width < 180 and cut_im.height < 180, f'Expected tight crop, got {cut_im.size}'
+        assert int(alpha[0, 0]) < 15, f'Expected transparent corner, got alpha={alpha[0, 0]}'
+        assert int(alpha[cut_im.height // 2, cut_im.width // 2]) > 240, 'Expected opaque prop center'
+
+        # 2. render_posters.py --help and audition.py --help
+        r_post = run_cmd([sys.executable, str(SCRIPTS_DIR / 'render_posters.py'), '--help'])
+        assert '--aspect' in r_post.stdout and '--shots' in r_post.stdout
+        r_aud = run_cmd([sys.executable, str(SCRIPTS_DIR / 'audition.py'), '--help'])
+        assert '--mode' in r_aud.stdout and '--tracks' in r_aud.stdout
+
+
 if __name__ == '__main__':
     print('=== CaseFile v3.0 Pipeline Tests (tests/pipeline.py) ===')
     run_test('fonts: all 6 TTF fonts render all 12 Turkish glyphs cleanly', test_turkish_fonts)
@@ -693,5 +719,6 @@ if __name__ == '__main__':
     run_test('narration.py v3: emits word_timings.json and resolves wordTrigger locks (EN + TR)', test_narration_word_timings_and_word_triggers)
     run_test('measure.py (4 profiles + borderClean RGB/dot traps) + ab_sheet.py --strip (0 abs paths)', test_measure_and_border_clean_and_ab_sheet)
     run_test('capture.py --help + --quality/--codec + --chapter/--stitch-chapters validation', test_capture_help_and_codec_quality_presets)
+    run_test('v0.0.2 tools: extract_cutout.py magenta keying + render_posters.py & audition.py CLI', test_v002_cutout_posters_and_audition)
     print(f'\nSummary: {PASSED} passed, {FAILED} failed (total {PASSED + FAILED})')
     sys.exit(1 if FAILED else 0)

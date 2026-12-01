@@ -2,6 +2,15 @@
 
 All notable changes to **S2F-Case-File** are documented in this file.
 
+## [0.0.2] - 2026-12-01
+
+### Added
+- **Interactive Scrollytelling Web Dossier (`?mode=scroll`):** Sticky 3D board + scrolling narrative article column in `harness.js` that smoothly scrubs the 3D camera, pins, strings, and 180° board flips on scroll.
+- **Batch Social Carousel & Poster Exporter (`scripts/render_posters.py`):** Renders `4:5`, `3:4`, `16:9`, and `1:1` editorial PNG slides directly from the live Three.js scene with bundled offline OFL typography and `_qa_grid.jpg`.
+- **Chroma-Keyed Cutout Physical Props (`scripts/extract_cutout.py` + `cutout_prop`):** Pure-Python magenta/auto-key alpha-matting cutout extractor with spill suppression and real 3D silhouetted drop shadows (`19` total `EVIDENCE_TYPES`).
+- **Offline Voice & Music Audition (`scripts/audition.py`):** Generates pre-Gate-3 `voice_audition.html` (EN/TR Edge-TTS or Windows SAPI) and `music_audition.html` (10-second BGM comparison clips + optional Pixabay search).
+- **One-Line Skill Install:** Added `npx skills add wispeldev/S2F-Case-File` snippet to `README.md` and `README.tr.md`.
+
 ## [0.0.1] - 2026-11-30
 
 ### Added

@@ -566,7 +566,7 @@ test('contracts: exports locked v3.0 defaults and enum counts', () => {
   assert.equal(Object.keys(BOARD_PRESETS).length, 4);
   assert.equal(BOARD_PRESET_NAMES.length, 4);
   assert.equal(MOOD_NAMES.length, 4);
-  assert.equal(EVIDENCE_TYPES.length, 18);
+  assert.equal(EVIDENCE_TYPES.length, 19);
   assert.equal(SHOT_MOVES.length, 13);
   assert.equal(CONNECTION_STYLES.length, 3);
   assert.equal(SHOT_FRAMINGS.length, 7);

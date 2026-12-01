@@ -37,6 +37,7 @@ export async function createHarness(manifest, opts = {}) {
   const flags = {
     CAPTURE: Q.has('capture'),
     TEST: Q.has('test'),
+    SCROLL: Q.get('mode') === 'scroll' || manifest?.meta?.interactiveMode === 'scroll',
     MOOD: Q.get('mood') || manifest?.meta?.mood || 'noir-tungsten',
     DIAG: Q.get('diag') || null,
     DOF_DEBUG: Q.get('dof') === 'debug' || Q.get('dof') === '1',
@@ -289,9 +290,46 @@ export async function createHarness(manifest, opts = {}) {
     post.render(time);
   };
 
-  // Interactive Player HUD (auto-hidden under ?capture)
+  // Interactive Player HUD OR Scrollytelling Investigation Page (?mode=scroll)
   let hudControls = null;
-  if (!flags.CAPTURE) {
+  if (!flags.CAPTURE && flags.SCROLL) {
+    playing = false;
+    document.documentElement.style.overflowY = 'auto';
+    document.body.style.overflowY = 'auto';
+    renderer.domElement.style.position = 'fixed';
+    renderer.domElement.style.inset = '0';
+    renderer.domElement.style.zIndex = '1';
+
+    const scrollLayer = createDomLayer(
+      'casefile-scrollytelling',
+      'position:relative;z-index:10;width:min(440px,90vw);margin:0 0 0 clamp(16px,4vw,56px);padding:20vh 0 45vh 0;pointer-events:none;'
+    );
+    const headerCard = document.createElement('section');
+    headerCard.style.cssText =
+      'background:rgba(8,11,15,0.84);backdrop-filter:blur(8px);border:1px solid rgba(244,239,226,0.16);border-left:4px solid #a8161a;border-radius:6px;padding:22px 24px;margin-bottom:46vh;pointer-events:auto;box-shadow:0 12px 32px rgba(0,0,0,0.55);';
+    headerCard.innerHTML = `<div style="font:600 11px/1.4 'CaseTypewriter',monospace;color:#d6b98c;letter-spacing:0.12em;margin-bottom:8px;">INTERACTIVE CASE DOSSIER // SCROLL TO INVESTIGATE</div><h1 style="margin:0 0 8px 0;font:700 28px/1.2 'CaseNews',Georgia,serif;color:#f4efe2;">${board.manifest.meta.title}</h1><p style="margin:0;font:400 14px/1.5 'CaseUI',sans-serif;color:#cfc5b0;">${board.manifest.meta.subtitle || ''}</p>`;
+    scrollLayer.appendChild(headerCard);
+
+    const beats = board.manifest.shots || [];
+    const subs = board.manifest.subtitles || [];
+    beats.forEach((sh, idx) => {
+      const sub = subs.find((s) => s.start >= sh.start - 0.5 && s.start < sh.start + sh.duration) || null;
+      const card = document.createElement('section');
+      card.style.cssText =
+        'background:rgba(8,11,15,0.82);backdrop-filter:blur(8px);border:1px solid rgba(244,239,226,0.14);border-left:3px solid rgba(168,22,26,0.85);border-radius:6px;padding:18px 20px;margin-bottom:58vh;pointer-events:auto;box-shadow:0 10px 28px rgba(0,0,0,0.48);';
+      const badge = `${String(idx + 1).padStart(2, '0')} // ${sh.start.toFixed(1)}s · ${(sh.side || 'front').toUpperCase()} · ${sh.move}`;
+      const bodyText = sub?.text || sh.caption || '';
+      card.innerHTML = `<div style="font:600 11px/1.3 'CaseTypewriter',monospace;color:#d6b98c;margin-bottom:6px;">${badge}</div><h2 style="margin:0 0 8px 0;font:700 20px/1.25 'CaseNews',Georgia,serif;color:#f4efe2;">${sh.name}</h2><p style="margin:0;font:400 15px/1.55 'CaseUI',sans-serif;color:#e6dfd0;">${bodyText}</p>`;
+      scrollLayer.appendChild(card);
+    });
+
+    const onScrollSync = () => {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const u = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      seek(u * duration, fpsDefault);
+    };
+    window.addEventListener('scroll', onScrollSync, { passive: true });
+  } else if (!flags.CAPTURE) {
     hudControls = buildPlayerHud({
       manifest: board.manifest,
       initialMood: board.lights.mood,

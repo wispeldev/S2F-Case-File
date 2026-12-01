@@ -1,6 +1,6 @@
 # S2F-Case-File
 
-[![Version](https://img.shields.io/badge/version-v0.0.1-a8161a?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v0.0.2-a8161a?style=flat-square)](CHANGELOG.md)
 [![Three.js](https://img.shields.io/badge/Three.js-r187-000000?style=flat-square&logo=threedotjs)](https://threejs.org/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E?style=flat-square&logo=javascript&logoColor=000)](skills/casefile/assets/lib/)
 [![HTML5](https://img.shields.io/badge/HTML5-WebGL2%20%2F%20Canvas2D-E34F26?style=flat-square&logo=html5&logoColor=fff)](skills/casefile/assets/templates/board-3d/index.html)
@@ -8,7 +8,7 @@
 [![FFmpeg](https://img.shields.io/badge/FFmpeg-H.264%20%2F%20H.265%20%2F%20-14%20LUFS-007808?style=flat-square&logo=ffmpeg&logoColor=fff)](skills/casefile/scripts/capture.py)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue?style=flat-square)](LICENSE)
 
-**English** | [**Türkçe (README.tr.md)**](README.tr.md) | [Changelog (v0.0.1)](CHANGELOG.md)
+**English** | [**Türkçe (README.tr.md)**](README.tr.md) | [Changelog (v0.0.2)](CHANGELOG.md)
 
 **S2F-Case-File** is an Agent Skill and zero-build Three.js 3D documentary engine that turns a case brief, `/grill-me` interview, or local evidence folder into an interactive detective investigation board and broadcast-mastered `16:9` / portrait-native `9:16` video.
 
@@ -33,7 +33,8 @@
 ## Key Features
 
 - **3 Surfaces & Multi-Board Studio (`boards[]`):** `fine-cork`, `dark-felt`, and `slate-board` across `compact`–`mega-wall` presets, `doubleSided` 180° flush-attached flips, and multi-board walls with cross-board strings.
-- **18 Tactile 3D Evidence Types:** `manila_folder`, `multi_page_dossier` (3D page-flip), `evidence_bag` (3D props), `polaroid`, `newspaper_clipping`, `call_log`, `chat_printout`, `bank_statement`, `id_card`, `audio_cassette`, `contradiction_card`, `folded_route_map`, `receipt`, `sticky_note`, and more.
+- **19 Tactile 3D Evidence Types & Cutout Props:** `manila_folder`, `multi_page_dossier` (3D page-flip), `evidence_bag` (3D props), `polaroid`, `newspaper_clipping`, `call_log`, `chat_printout`, `bank_statement`, `id_card`, `audio_cassette`, `contradiction_card`, `folded_route_map`, `receipt`, `sticky_note`, and magenta-keyed **`cutout_prop`** (`extract_cutout.py`).
+- **4 Output Modes & Audition:** `16:9` / `9:16` MP4 (`capture.py`), interactive **Scrollytelling Web Dossier** (`?mode=scroll`), batch **4:5 / 3:4 / 16:9 Social Carousels & Posters** (`render_posters.py`), and offline **Voice/Music Audition** (`audition.py`).
 - **Zero-Clipping Physics & Annotations:** Overlap-aware Z-stacking, clearance-routed cords (`yarn`, `rubber_band`, `twine`, interlocking `chain`) with hover shadows, `cutAt` severing, and live pens, highlighters, redactions, and stamps.
 - **13 Camera Moves & Portrait `9:16`:** Semantic `focus`/`compare`/`rack-focus`/`panoramic-sweep`, `entities[]` Spotlight Isolation, and full-height `9:16` framing.
 - **Audio & Word-Level Sync:** 7 genre scores, 34 3D foley classes with Detective Room IR reverb, `-14 LUFS` mastering, and `word_timings.json` cue sync.
@@ -43,7 +44,7 @@
 
 ## Install & Quick Start
 
-Invoke in Antigravity with `/S2F-Case-File` (skill directory: `skills/casefile/`).
+Invoke in Antigravity with `/S2F-Case-File` (or install via CLI: `npx skills add wispeldev/S2F-Case-File`).
 
 ```bash
 # 1. Optional: smart-ingest local evidence (dates, entities, citations)

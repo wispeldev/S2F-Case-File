@@ -411,7 +411,8 @@
             "audio_cassette",
             "contradiction_card",
             "folded_route_map",
-            "multi_page_dossier"
+            "multi_page_dossier",
+            "cutout_prop"
           ]
         },
         "side": {
